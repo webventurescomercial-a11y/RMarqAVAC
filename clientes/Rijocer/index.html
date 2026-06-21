@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt" style="scroll-behavior:smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Eletricista em Viana do Castelo. Instalações, quadros elétricos e urgências com resposta rápida. Orçamento gratuito.">
+  <title>Rijocer — Eletricista em Viana do Castelo</title>
+  <meta property="og:title" content="Rijocer — Eletricista em Viana do Castelo">
+  <meta property="og:description" content="Eletricista em Viana do Castelo. Instalações, quadros elétricos e urgências com resposta rápida. Orçamento gratuito.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_PT">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            headline: ['Bricolage Grotesque', 'system-ui', 'sans-serif'],
+            body: ['Hanken Grotesk', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body { overflow-x: hidden; font-family: 'Hanken Grotesk', system-ui, sans-serif; background-color: #F8F7F4; color: #1A1410; }
+
+    header { background: transparent; transition: background 0.3s ease, box-shadow 0.3s ease; }
+    header.scrolled { background: rgba(237,232,224,0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 1px 16px rgba(23,19,14,0.1); border-bottom: 1px solid rgba(23,19,14,0.06); }
+    .nav-logo { color: #ffffff; }
+    header.scrolled .nav-logo { color: #1A1410; }
+    header.scrolled .nav-link { color: #1A1410; }
+    header.scrolled .ham span { background: #1A1410 !important; }
+
+    .nav-link { position: relative; font-family: 'Bricolage Grotesque', system-ui; font-weight: 600; font-size: 1.0625rem; color: #ffffff; text-decoration: none; padding: 0.25rem 0; transition: color 0.3s ease; }
+    .nav-link::after { content: ''; position: absolute; left: 0; bottom: -2px; height: 2px; width: 0; background: #E8820C; transition: width 0.25s cubic-bezier(0.22,1,0.36,1); }
+    .nav-link:hover::after { width: 100%; }
+
+    .marquee-track { display: flex; gap: 1.5rem; width: max-content; animation: marquee-scroll 36s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-wrap { overflow: hidden; max-width: 1100px; margin: 0 auto; -webkit-mask-image: linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%); }
+    @keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+    .service-card { transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), border-color 0.3s ease, box-shadow 0.3s ease; }
+    .service-card:hover { transform: translateY(-6px); border-color: #E8820C; box-shadow: 0 16px 40px rgba(232,130,12,0.15); }
+    .service-card:hover .card-img { transform: scale(1.05); }
+    .card-img { transition: transform 0.3s cubic-bezier(0.22,1,0.36,1); }
+    .service-card:hover .card-arrow { transform: translateX(4px); }
+    .card-arrow { transition: transform 0.3s cubic-bezier(0.22,1,0.36,1); }
+
+    .btn-primary { background: #E8820C; color: #ffffff; border-radius: 999px; font-family: 'Bricolage Grotesque', system-ui; font-weight: 700; transition: background 0.25s ease, transform 0.25s ease; display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; border: none; cursor: pointer; }
+    .btn-primary:hover { background: #C96E08; transform: translateY(-2px); }
+    .btn-whatsapp { background: #25D366; color: #06250f; border-radius: 999px; font-family: 'Bricolage Grotesque', system-ui; font-weight: 700; transition: background 0.25s ease, transform 0.25s ease; display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+    .btn-whatsapp:hover { background: #1da851; transform: translateY(-2px); }
+
+    .mobile-overlay { transform: translateY(-130%); transition: transform 0.35s cubic-bezier(0.22,1,0.36,1); }
+    .mobile-overlay.open { transform: translateY(0); }
+    .ham span { display: block; transition: transform 0.3s ease, opacity 0.3s ease; }
+    .ham.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .ham.open span:nth-child(2) { opacity: 0; }
+    .ham.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .form-input { background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.18); color: #ffffff; padding: 0.75rem 0; width: 100%; font-family: 'Hanken Grotesk', system-ui; font-size: 0.9rem; outline: none; transition: border-color 0.25s ease; }
+    .form-input:focus { border-bottom-color: #E8820C; }
+    .form-input::placeholder { color: rgba(255,255,255,0.35); }
+    .form-label { color: rgba(255,255,255,0.5); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 0.375rem; font-family: 'Hanken Grotesk', system-ui; }
+
+    .social-icon { transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease; }
+    .social-icon:hover { background: #E8820C; color: #ffffff; transform: translateY(-2px); }
+
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,0.15); margin-top: 4rem; padding-top: 2.5rem; max-width: 720px; }
+    .hero-stats > div { padding: 0 1.75rem; }
+    .hero-stats > div:first-child { padding-left: 0; }
+    .hero-stats > div + div { border-left: 1px solid rgba(255,255,255,0.12); }
+    .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .services-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .contact-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 2fr; gap: 3rem; }
+
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    }
+    @media (max-width: 640px) {
+      .hero-stats { grid-template-columns: 1fr; gap: 1.75rem; padding-top: 2rem; }
+      .hero-stats > div { padding: 0; }
+      .hero-stats > div + div { border-left: none; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.75rem; }
+    }
+    @media (max-width: 767px) {
+      .desktop-nav { display: none !important; }
+      .diff-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .services-head { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    @media (min-width: 768px) {
+      #hamBtn { display: none !important; }
+      .desktop-nav { display: flex !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<header id="inicio" style="position:fixed;top:0;left:0;right:0;z-index:100;height:80px;">
+  <nav style="max-width:80rem;margin:0 auto;padding:0 2rem;height:100%;display:flex;align-items:center;justify-content:space-between;gap:2rem;">
+    <a href="#inicio" class="nav-logo" style="font-family:'Bricolage Grotesque',system-ui;font-weight:800;font-size:1.5rem;letter-spacing:-0.01em;text-decoration:none;transition:color 0.3s ease;">Rijocer</a>
+    <div class="desktop-nav" style="align-items:center;gap:2.25rem;margin-left:auto;">
+      <a href="#inicio" class="nav-link">Início</a>
+      <a href="#diferenciais" class="nav-link">Porquê a Rijocer</a>
+      <a href="#servicos" class="nav-link">Serviços</a>
+      <a href="#reviews" class="nav-link">Reviews</a>
+      <a href="#contacto" class="btn-primary" style="padding:0.625rem 1.5rem;font-size:0.875rem;">Solicitar Orçamento</a>
+    </div>
+    <button class="ham" id="hamBtn" aria-label="Menu" style="display:flex;flex-direction:column;gap:5px;padding:4px;background:none;border:none;cursor:pointer;margin-left:auto;">
+      <span style="width:24px;height:2px;background:#ffffff;border-radius:2px;"></span>
+      <span style="width:24px;height:2px;background:#ffffff;border-radius:2px;"></span>
+      <span style="width:24px;height:2px;background:#ffffff;border-radius:2px;"></span>
+    </button>
+  </nav>
+  <div class="mobile-overlay" id="mobileNav" style="position:absolute;top:80px;left:0;right:0;background:#ffffff;box-shadow:0 8px 24px rgba(23,19,14,0.12);padding:1.5rem 2rem;display:flex;flex-direction:column;gap:1rem;z-index:99;">
+    <a href="#inicio" class="mobile-link" style="font-family:'Bricolage Grotesque',system-ui;font-weight:600;color:#1A1410;text-decoration:none;padding:0.625rem 0;border-bottom:1px solid #f0ede8;">Início</a>
+    <a href="#diferenciais" class="mobile-link" style="font-family:'Bricolage Grotesque',system-ui;font-weight:600;color:#1A1410;text-decoration:none;padding:0.625rem 0;border-bottom:1px solid #f0ede8;">Porquê a Rijocer</a>
+    <a href="#servicos" class="mobile-link" style="font-family:'Bricolage Grotesque',system-ui;font-weight:600;color:#1A1410;text-decoration:none;padding:0.625rem 0;border-bottom:1px solid #f0ede8;">Serviços</a>
+    <a href="#reviews" class="mobile-link" style="font-family:'Bricolage Grotesque',system-ui;font-weight:600;color:#1A1410;text-decoration:none;padding:0.625rem 0;border-bottom:1px solid #f0ede8;">Reviews</a>
+    <a href="#contacto" class="btn-primary mobile-link" style="padding:0.875rem 1.5rem;text-align:center;justify-content:center;margin-top:0.5rem;font-size:0.875rem;">Solicitar Orçamento</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero" style="background:#17130E;position:relative;padding:8.5rem 0 5rem;">
+  <div style="position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1600&q=80');background-size:cover;background-position:center;"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,19,14,0.80) 0%,rgba(23,19,14,0.93) 100%);"></div>
+  <div style="position:relative;max-width:80rem;margin:0 auto;padding:0 2rem;width:100%;">
+    <h1 style="font-family:'Bricolage Grotesque',system-ui;font-weight:800;font-size:clamp(2.5rem,6.5vw,4.5rem);line-height:1.05;letter-spacing:-0.03em;color:#ffffff;margin-top:1rem;margin-bottom:1.5rem;max-width:16ch;">
+      Instalações e <span style="color:#E8820C;">Reparações</span> Elétricas em Viana do Castelo
+    </h1>
+    <p style="font-family:'Hanken Grotesk',system-ui;font-size:1.125rem;color:rgba(255,255,255,0.72);max-width:460px;margin-bottom:2.25rem;line-height:1.65;">
+      Mais de uma década a garantir instalações seguras em Viana do Castelo. Orçamento rápido e sem compromisso.
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.875rem;">
+      <a href="#contacto" class="btn-primary" style="padding:0.9rem 1.75rem;">Solicitar Orçamento</a>
+      <a href="https://wa.me/351966701965" target="_blank" class="btn-whatsapp" style="padding:0.9rem 1.75rem;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.553 4.112 1.522 5.84L0 24l6.335-1.497A11.956 11.956 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.003-1.368l-.36-.213-3.76.888.94-3.661-.234-.376A9.818 9.818 0 1 1 12 21.818z"/></svg>
+        Falar no WhatsApp
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="counter" data-target="10" data-suffix="+" style="font-family:'Bricolage Grotesque',system-ui;font-weight:800;font-size:clamp(3rem,7vw,4.5rem);color:#E8820C;line-height:1;">0</div>
+        <div style="font-family:'Hanken Grotesk',system-ui;font-size:0.8rem;font-weight:600;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.1em;margin-top:0.9rem;">anos de experiência</div>
+      </div>
+      <div>
+        <div class="counter" data-target="500" data-suffix="+" style="font-family:'Bricolage Grotesque',system-ui;font-weight:800;font-size:clamp(3rem,7vw,4.5rem);color:#E8820C;line-height:1;">0</div>
+        <div style="font-family:'Hanken Grotesk',system-ui;font-size:0.8rem;font-weight:600;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.1em;margin-top:0.9rem;">obras concluídas</div>
+      </div>
+      <div>
+        <div style="font-family:'Bricolage Grotesque',system-ui;font-weight:800;font-size:clamp(3rem,7vw,4.5rem);color:#E8820C;line-height:1;">24h</div>
+        <div style="font-family:'Hanken Grotesk',system-ui;font-size:0.8rem;font-weight:600;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.1em;margin-top:0.9rem;">Resposta a orçamentos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais" style="background:#F8F7F4;padding:6rem 0;">
+  <div style="max-width:80rem;margin:0 auto;padding:0 2rem;">
+    <div class="diff-grid">
+      <div class="reveal" style="position:relative;">
+        <img src="https://images.unsplash.com/photo-1625148230889-8195e85aae6b?w=900&q=80" alt="Eletricista da Rijocer com equipamento profissional" style="width:100%;height:100%;min-height:420px;object-fit:cover;border-radius:1.5rem;filter:grayscale(25%) contrast(1.05);" loading="lazy">
+        <div style="position:absolute;bottom:0;left:0;transform:translate(-12px,22px);background:#17130E;border-radius:1rem;padding:1.25rem 1.5rem;box-shadow:0 16px 40px rgba(23,19,14,0.25);">
+          <div style="font-family:'Bricolage Grotesque',system-ui;font-weight:800;font-size:2.25rem;color:#E8820C;line-height:1;">+10</div>
+          <div style="font-family:'Hanken Grotesk',system-ui;font-size:0.75rem;color:rgba(255,255,255,0.7);margin-top:0.25rem;">anos a servir Viana do Castelo</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div style="font-family:'Hanken Grotesk',system-ui;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#E8820C;margin-bottom:1rem;">Porquê a Rijocer</div>
+        <h2 style="font-family:'Bricolage Grotesque',system-ui;font-weight:800;font-size:clamp(1.875rem,4vw,2.75rem);letter-spacing:-0.02em;line-height:1.05;color:#1A1410;margin-bottom:1.25rem;">O que nos distingue no serviço elétrico</h2>
+        <p style="font-family:'Hanken Grotesk',system-ui;font-size:1rem;color:#6F665C;line-height:1.7;margin-bottom:2.25rem;max-width:480px;">Trabalho técnico feito com rigor, transparência no orçamento e resposta rápida. É assim que servimos as famílias e empresas de Viana do Castelo.</p>
+        <div style="display:flex;flex-direction:column;gap:1.75rem;margin-bottom:2.5rem;">
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="width:46px;height:46px;border-radius:0.75rem;background:rgba(232,130,12,0.1);border:1px solid rgba(232,130,12,0.22);display:flex;align-items:center;justify-content:center;color:#E8820C;flex-shrink:0;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h3 style="font-family:'Bricolage Grotesque',system-ui;font-weight:700;font-size:1.125rem;color:#1A1410;margin-bottom:0.375rem;">Experiência local</h3>
+              <p style="font-family:'Hanken Grotesk',system-ui;font-size:0.9rem;color:#6F665C;line-height:1.65;">Mais de uma década a resolver instalações elétricas em Viana do Castelo. Conhecemos as construções e o mercado local.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="width:46px;height:46px;border-radius:0.75rem;background:rgba(232,130,12,0.1);border:1px solid rgba(232,130,12,0.22);display:flex;align-items:center;justify-content:center;color:#E8820C;flex-shrink:0;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div>
+              <h3 style="font-family:'Bricolage Grotesque',system-ui;font-weight:700;font-size:1.125rem;color:#1A1410;margin-bottom:0.375rem;">Orçamento claro</h3>
+              <p style="font-family:'Hanken Grotesk',system-ui;font-size:0.9rem;color:#6F665C;line-height:1.65;">Cada trabalho começa com diagnóstico claro e orçamento detalhado antes de qualquer intervenção. Sem surpresas no valor final.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="width:46px;height:46px;border-radius:0.75rem;background:rgba(232,130,12,0.1);border:1px solid rgba(232,130,12,0.22);display:flex;align-items:center;justify-content:center;color:#E8820C;flex-shrink:0;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div>
+              <h3 style="font-family:'Bricolage Grotesque',system-ui;font-weight:700;font-size:1.125rem;color:#1A1410;margin-bottom:0.375rem;">Trabalho certificado</h3>
+              <p style="font-family:'Hanken Grotesk',system-ui;font-size:0.9rem;color:#6F665C;line-height:1.65;">Todas as instalações cumprem as normas DGEG e incluem documentação de conformidade. Trabalho que fica registado.</p>
+            </div>
+          </div>
+        </div>
+        <a href="#contacto" class="btn-primary" style="padding:0.9rem 1.75rem;">Solicitar Orçamento</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos" style="background:#F0EEE9;padding:6rem 0;">
+  <div style="max-width:80rem;margin:0 auto;padding:0 2rem;">
+    <div class="reveal" style="max-width:560px;margin-bottom:3.5rem;">
+      <div style="font-family:'Hanken Grotesk',system-ui;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#E8820C;margin-bottom:1rem;">O que fazemos</div>
+      <h2 style="font-family:'Bricolage Grotesque',system-ui;font-weight:800;font-size:clamp(1.875rem,4vw,2.75rem);letter-spacing:-0.02em;line-height:1.05;color:#1A1410;margin-bottom:1rem;">Serviços elétricos em Viana do Castelo</h2>
+      <p style="font-family:'Hanken Grotesk',system-ui;font-size:1rem;color:#6F665C;line-height:1.7;">Do projeto novo à urgência inesperada, tratamos de toda a parte elétrica da sua casa ou espaço comercial.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal" style="background:#ffffff;border-radius:1rem;border:1px solid rgba(23,19,14,0.08);overflow:hidden;display:flex;flex-direction:column;">
+        <div style="overflow:hidden;height:220px;position:relative;">
+          <img src="https://images.unsplash.com/photo-1761479373576-ad4c1c5bb9af?w=800&q=80" alt="Instalações elétricas em Viana do Castelo" class="card-img" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
+          <div style="position:absolute;bottom:1rem;left:1rem;width:46px;height:46px;border-radius:0.75rem;background:rgba(23,19,14,0.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(232,130,12,0.4);display:flex;align-items:center;justify-content:center;color:#E8820C;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+          </div>
+        </div>
+        <div style="padding:1.75rem;display:flex;flex-direction:column;flex-grow:1;">
+          <h3 style="font-family:'Bricolage Grotesque',system-ui;font-weight:700;font-size:1.25rem;color:#1A1410;margin-bottom:0.75rem;">Instalações Elétricas</h3>
+          <p style="font-family:'Hanken Grotesk',system-ui;font-size:0.9rem;color:#6F665C;line-height:1.65;margin-bottom:1.5rem;flex-grow:1;">Instalação elétrica de raiz em habitações e espaços comerciais. Projetos novos e remodelações com toda a documentação incluída.</p>
+          <a href="#contacto" style="display:inline-flex;align-items:center;gap:0.4rem;color:#E8820C;font-family:'Bricolage Grotesque',system-ui;font-weight:600;font-size:0.875rem;text-decoration:none;">
+            Ver detalhes
+            <svg class="card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="service-card reveal" style="background:#ffffff;border-radius:1rem;border:1px solid rgba(23,19,14,0.08);overflow:hidden;display:flex;flex-direction:column;">
+        <div style="overflow:hidden;height:220px;position:relative;">
+          <img src="https://images.unsplash.com/photo-1576446470246-499c738d1c8e?w=800&q=80" alt="Quadros elétricos em Viana do Castelo" class="card-img" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
+          <div style="position:absolute;bottom:1rem;left:1rem;width:46px;height:46px;border-radius:0.75rem;background:rgba(23,19,14,0.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(232,130,12,0.4);display:flex;align-items:center;justify-content:center;color:#E8820C;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h2M8 11h2M8 15h2M14 7h2M14 11h2M14 15h2"/></svg>
+          </div>
+        </div>
+        <div style="padding:1.75rem;display:flex;flex-direction:column;flex-grow:1;">
+          <h3 style="font-family:'Bricolage Grotesque',system-ui;font-weight:700;font-size:1.25rem;color:#1A1410;margin-bottom:0.75rem;">Quadros Elétricos</h3>
+          <p style="font-family:'Hanken Grotesk',system-ui;font-size:0.9rem;color:#6F665C;line-height:1.65;margin-bottom:1.5rem;flex-grow:1;">Substituição, atualização e manutenção de quadros elétricos. Proteções adequadas e conformes com a regulamentação em vigor.</p>
+          <a href="#contacto" style="display:inline-flex;align-items:center;gap:0.4rem;color:#E8820C;font-family:'Bricolage Grotesque',system-ui;font-weight:600;font-size:0.875rem;text-decoration:none;">
+            Ver detalhes
+            <svg class="card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="service-card reveal" style="background:#ffffff;border-radius:1rem;border:1px solid rgba(23,19,14,0.08);overflow:hidden;display:flex;flex-direction:column;">
+        <div style="overflow:hidden;height:220px;position:relative;">
+          <img src="https://images.unsplash.com/photo-1660330590022-9f4ff56b63f6?w=800&q=80" alt="Urgências elétricas em Viana do Castelo" class="card-img" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
+          <div style="position:absolute;bottom:1rem;left:1rem;width:46px;height:46px;border-radius:0.75rem;background:rgba(23,19,14,0.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(232,130,12,0.4);display:flex;align-items:center;justify-content:center;color:#E8820C;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+        </div>
+        <div style="padding:1.75rem;display:flex;flex-direction:column;flex-grow:1;">
+          <h3 style="font-family:'Bricolage Grotesque',system-ui;font-weight:700;font-size:1.25rem;color:#1A1410;margin-bottom:0.75rem;">Urgências e Avarias</h3>
+          <p style="font-family:'Hanken Grotesk',system-ui;font-size:0.9rem;color:#6F665C;line-height:1.65;margin-bottom:1.5rem;flex-grow:1;">Resposta rápida a avarias e situações de urgência elétrica. Diagnóstico no local e resolução no próprio dia sempre que possível.</p>
+          <a href="#contacto" style="display:inline-flex;align-items:center;gap:0.4rem;color:#E8820C;font-family:'Bricolage Grotesque',system-ui;font-weight:600;font-size:0.875rem;text-decoration:none;">
+            Ver detalhes
+            <svg class="card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="background:#F8F7F4;padding:6rem 0;overflow:hidden;">
+  <div style="max-width:80rem;margin:0 auto;padding:0 2rem;">
+    <div class="reveal" style="text-align:center;max-width:620px;margin:0 auto 3rem;">
+      <div style="font-family:'Hanken Grotesk',system-ui;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#E8820C;margin-bottom:1rem;">Reviews</div>
+      <h2 style="font-family:'Bricolage Grotesque',system-ui;font-weight:800;font-size:clamp(1.875rem,4vw,2.75rem);letter-spacing:-0.02em;line-height:1.05;color:#1A1410;margin-bottom:1rem;">O que dizem os nossos clientes</h2>
+      <div style="font-family:'Hanken Grotesk',system-ui;font-size:0.95rem;color:#6F665C;"><span style="color:#E8820C;letter-spacing:0.05em;">★★★★★</span> 4,9 · com base em avaliações de clientes</div>
+    </div>
+  </div>
+  <div class="marquee-wrap" style="padding:0.5rem 0;">
+    <div class="marquee-track" id="marqueeTrack">
+      <figure style="min-width:340px;max-width:360px;background:#ffffff;border-radius:1.25rem;border:1px solid rgba(23,19,14,0.07);padding:30px;flex-shrink:0;margin:0;box-shadow:0 10px 30px rgba(23,19,14,0.06);">
+        <div style="color:#E8820C;margin-bottom:0.75rem;font-size:1.1rem;letter-spacing:0.05em;">★★★★★</div>
+        <blockquote style="font-family:'Hanken Grotesk',system-ui;font-size:0.9rem;color:#1A1410;line-height:1.7;margin:0 0 1.25rem;">"Chamei para uma avaria no quadro elétrico em Viana do Castelo. Vieram no próprio dia, explicaram o problema com clareza e resolveram depressa. Muito profissionais."</blockquote>
+        <figcaption style="display:flex;align-items:center;gap:0.75rem;">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(232,130,12,0.12);border:1px solid rgba(232,130,12,0.22);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',system-ui;font-weight:700;color:#E8820C;font-size:0.8rem;flex-shrink:0;">JM</div>
+          <div>
+            <div style="font-family:'Hanken Grotesk',system-ui;font-weight:600;font-size:0.875rem;color:#1A1410;">João M.</div>
+            <div style="font-family:'Hanken Grotesk',system-ui;font-size:0.75rem;color:#6F665C;">Cliente particular</div>
+          </div>
+        </figcaption>
+      </figure>
+      <figure style="min-width:340px;max-width:360px;background:#ffffff;border-radius:1.25rem;border:1px solid rgba(23,19,14,0.07);padding:30px;flex-shrink:0;margin:0;box-shadow:0 10px 30px rgba(23,19,14,0.06);">
+        <div style="color:#E8820C;margin-bottom:0.75rem;font-size:1.1rem;letter-spacing:0.05em;">★★★★★</div>
+        <blockquote style="font-family:'Hanken Grotesk',system-ui;font-size:0.9rem;color:#1A1410;line-height:1.7;margin:0 0 1.25rem;">"Fiz uma remodelação completa da instalação elétrica da minha casa em Viana. O orçamento foi apresentado de forma clara e o trabalho foi feito sem surpresas. Recomendo."</blockquote>
+        <figcaption style="display:flex;align-items:center;gap:0.75rem;">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(232,130,12,0.12);border:1px solid rgba(232,130,12,0.22);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',system-ui;font-weight:700;color:#E8820C;font-size:0.8rem;flex-shrink:0;">AS</div>
+          <div>
+            <div style="font-family:'Hanken Grotesk',system-ui;font-weight:600;font-size:0.875rem;color:#1A1410;">Ana S.</div>
+            <div style="font-family:'Hanken Grotesk',system-ui;font-size:0.75rem;color:#6F665C;">Cliente particular</div>
+          </div>
+        </figcaption>
+      </figure>
+      <figure style="min-width:340px;max-width:360px;background:#ffffff;border-radius:1.25rem;border:1px solid rgba(23,19,14,0.07);padding:30px;flex-shrink:0;margin:0;box-shadow:0 10px 30px rgba(23,19,14,0.06);">
+        <div style="color:#E8820C;margin-bottom:0.75rem;font-size:1.1rem;letter-spacing:0.05em;">★★★★★</div>
+        <blockquote style="font-family:'Hanken Grotesk',system-ui;font-size:0.9rem;color:#1A1410;line-height:1.7;margin:0 0 1.25rem;">"Precisei de uma intervenção urgente no meu espaço comercial em Viana do Castelo. Trataram de tudo rapidamente e com toda a documentação em ordem. Excelente serviço."</blockquote>
+        <figcaption style="display:flex;align-items:center;gap:0.75rem;">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(232,130,12,0.12);border:1px solid rgba(232,130,12,0.22);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',system-ui;font-weight:700;color:#E8820C;font-size:0.8rem;flex-shrink:0;">CR</div>
+          <div>
+            <div style="font-family:'Hanken Grotesk',system-ui;font-weight:600;font-size:0.875rem;color:#1A1410;">Carlos R.</div>
+            <div style="font-family:'Hanken Grotesk',system-ui;font-size:0.75rem;color:#6F665C;">Espaço comercial</div>
+          </div>
+        </figcaption>
+      </figure>
+      <figure style="min-width:340px;max-width:360px;background:#ffffff;border-radius:1.25rem;border:1px solid rgba(23,19,14,0.07);padding:30px;flex-shrink:0;margin:0;box-shadow:0 10px 30px rgba(23,19,14,0.06);">
+        <div style="color:#E8820C;margin-bottom:0.75rem;font-size:1.1rem;letter-spacing:0.05em;">★★★★★</div>
+        <blockquote style="font-family:'Hanken Grotesk',system-ui;font-size:0.9rem;color:#1A1410;line-height:1.7;margin:0 0 1.25rem;">"Instalação de quadro novo numa moradia em Viana. Trabalho cuidado, explicaram cada etapa e ficou tudo conforme as normas. Muito satisfeita com o resultado final."</blockquote>
+        <figcaption style="display:flex;align-items:center;gap:0.75rem;">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(232,130,12,0.12);border:1px solid rgba(232,130,12,0.22);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',system-ui;font-weight:700;color:#E8820C;font-size:0.8rem;flex-shrink:0;">MF</div>
+          <div>
+            <div style="font-family:'Hanken Grotesk',system-ui;font-weight:600;font-size:0.875rem;color:#1A1410;">Maria F.</div>
+            <div style="font-family:'Hanken Grotesk',system-ui;font-size:0.75rem;color:#6F665C;">Cliente particular</div>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" style="background:#17130E;padding:6rem 0;position:relative;overflow:hidden;">
+  <div style="position:absolute;top:0;right:0;width:600px;height:600px;background:radial-gradient(circle at top right, rgba(232,130,12,0.12), transparent 60%);pointer-events:none;"></div>
+  <div style="position:relative;max-width:80rem;margin:0 auto;padding:0 2rem;">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div style="font-family:'Hanken Grotesk',system-ui;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#E8820C;margin-bottom:1rem;">Contacto</div>
+        <h2 style="font-family:'Bricolage Grotesque',system-ui;font-weight:800;font-size:clamp(1.875rem,4vw,2.75rem);letter-spacing:-0.02em;line-height:1.05;color:#ffffff;margin-bottom:1.25rem;">Peça já o seu orçamento sem compromisso</h2>
+        <p style="font-family:'Hanken Grotesk',system-ui;font-size:1rem;color:rgba(255,255,255,0.6);line-height:1.7;margin-bottom:2.25rem;max-width:420px;">Diga-nos o que precisa e respondemos em 24 horas. Atendemos Viana do Castelo e arredores.</p>
+        <div style="display:flex;flex-direction:column;gap:1.25rem;margin-bottom:2.25rem;">
+          <a href="tel:+351966701965" style="display:flex;align-items:center;gap:0.875rem;text-decoration:none;">
+            <div style="width:44px;height:44px;border-radius:0.75rem;background:rgba(232,130,12,0.12);border:1px solid rgba(232,130,12,0.22);display:flex;align-items:center;justify-content:center;color:#E8820C;flex-shrink:0;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
+            </div>
+            <span style="font-family:'Hanken Grotesk',system-ui;color:#ffffff;font-size:0.95rem;font-weight:500;">966 701 965</span>
+          </a>
+          <a href="mailto:rijocer@hotmail.com" style="display:flex;align-items:center;gap:0.875rem;text-decoration:none;">
+            <div style="width:44px;height:44px;border-radius:0.75rem;background:rgba(232,130,12,0.12);border:1px solid rgba(232,130,12,0.22);display:flex;align-items:center;justify-content:center;color:#E8820C;flex-shrink:0;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </div>
+            <span style="font-family:'Hanken Grotesk',system-ui;color:#ffffff;font-size:0.95rem;font-weight:500;">rijocer@hotmail.com</span>
+          </a>
+          <div style="display:flex;align-items:center;gap:0.875rem;">
+            <div style="width:44px;height:44px;border-radius:0.75rem;background:rgba(232,130,12,0.12);border:1px solid rgba(232,130,12,0.22);display:flex;align-items:center;justify-content:center;color:#E8820C;flex-shrink:0;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </div>
+            <span style="font-family:'Hanken Grotesk',system-ui;color:#ffffff;font-size:0.95rem;font-weight:500;">Viana do Castelo</span>
+          </div>
+        </div>
+        <a href="https://wa.me/351966701965" target="_blank" class="btn-whatsapp" style="padding:0.75rem 1.5rem;font-size:0.875rem;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.553 4.112 1.522 5.84L0 24l6.335-1.497A11.956 11.956 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.003-1.368l-.36-.213-3.76.888.94-3.661-.234-.376A9.818 9.818 0 1 1 12 21.818z"/></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+      <div class="reveal">
+        <div style="background:#251E16;border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:2.5rem;">
+          <form id="contactForm" action="https://formspree.io/f/demo" method="POST" style="display:flex;flex-direction:column;gap:1.5rem;">
+            <div>
+              <label class="form-label">Nome</label>
+              <input type="text" name="nome" class="form-input" placeholder="O seu nome" required>
+            </div>
+            <div class="form-row">
+              <div>
+                <label class="form-label">Telefone</label>
+                <input type="tel" name="telefone" class="form-input" placeholder="9XX XXX XXX" required>
+              </div>
+              <div>
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-input" placeholder="email@exemplo.pt">
+              </div>
+            </div>
+            <div>
+              <label class="form-label">Mensagem</label>
+              <textarea name="mensagem" class="form-input" rows="3" placeholder="Descreva o que precisa..."></textarea>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:0.25rem;">
+              <button type="submit" class="btn-primary" style="padding:0.9rem 2rem;font-size:0.9rem;">Enviar pedido</button>
+            </div>
+          </form>
+          <div id="formSuccess" style="display:none;text-align:center;padding:2.5rem 1rem;">
+            <div style="width:56px;height:56px;border-radius:50%;background:rgba(232,130,12,0.15);border:1px solid rgba(232,130,12,0.3);display:flex;align-items:center;justify-content:center;color:#E8820C;margin:0 auto 1.25rem;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <h3 style="font-family:'Bricolage Grotesque',system-ui;font-weight:700;font-size:1.25rem;color:#ffffff;margin-bottom:0.5rem;">Pedido enviado</h3>
+            <p style="font-family:'Hanken Grotesk',system-ui;font-size:0.9rem;color:rgba(255,255,255,0.55);">Obrigado pelo contacto. Entraremos em contacto em breve.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#0F0B07;padding:4rem 0 0;">
+  <div style="max-width:80rem;margin:0 auto;padding:0 2rem;">
+    <div class="footer-grid" style="padding-bottom:3rem;">
+      <div>
+        <span style="font-family:'Bricolage Grotesque',system-ui;font-weight:800;font-size:1.375rem;color:#ffffff;display:block;margin-bottom:1rem;">Rijocer</span>
+        <p style="font-family:'Hanken Grotesk',system-ui;font-size:0.9rem;color:rgba(255,255,255,0.45);line-height:1.7;max-width:280px;">Instalações, quadros elétricos e urgências em Viana do Castelo. Trabalho certificado e resposta rápida.</p>
+      </div>
+      <div>
+        <h4 style="font-family:'Bricolage Grotesque',system-ui;font-weight:700;font-size:0.875rem;color:#ffffff;margin-bottom:1.25rem;">Navegação</h4>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <a href="#inicio" style="font-family:'Hanken Grotesk',system-ui;font-size:0.875rem;color:rgba(255,255,255,0.45);text-decoration:none;">Início</a>
+          <a href="#diferenciais" style="font-family:'Hanken Grotesk',system-ui;font-size:0.875rem;color:rgba(255,255,255,0.45);text-decoration:none;">Porquê a Rijocer</a>
+          <a href="#servicos" style="font-family:'Hanken Grotesk',system-ui;font-size:0.875rem;color:rgba(255,255,255,0.45);text-decoration:none;">Serviços</a>
+          <a href="#reviews" style="font-family:'Hanken Grotesk',system-ui;font-size:0.875rem;color:rgba(255,255,255,0.45);text-decoration:none;">Reviews</a>
+          <a href="#contacto" style="font-family:'Hanken Grotesk',system-ui;font-size:0.875rem;color:rgba(255,255,255,0.45);text-decoration:none;">Contacto</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-family:'Bricolage Grotesque',system-ui;font-weight:700;font-size:0.875rem;color:#ffffff;margin-bottom:1.25rem;">Contacto</h4>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <a href="tel:+351966701965" style="font-family:'Hanken Grotesk',system-ui;font-size:0.875rem;color:rgba(255,255,255,0.45);text-decoration:none;">966 701 965</a>
+          <a href="mailto:rijocer@hotmail.com" style="font-family:'Hanken Grotesk',system-ui;font-size:0.875rem;color:rgba(255,255,255,0.45);text-decoration:none;">rijocer@hotmail.com</a>
+          <span style="font-family:'Hanken Grotesk',system-ui;font-size:0.875rem;color:rgba(255,255,255,0.45);">Viana do Castelo</span>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-family:'Bricolage Grotesque',system-ui;font-weight:700;font-size:0.875rem;color:#ffffff;margin-bottom:1.25rem;">Newsletter</h4>
+        <p style="font-family:'Hanken Grotesk',system-ui;font-size:0.875rem;color:rgba(255,255,255,0.45);line-height:1.6;margin-bottom:1rem;">Conselhos e novidades sobre segurança elétrica.</p>
+        <form action="https://formspree.io/f/demo" method="POST" style="display:flex;gap:0.5rem;">
+          <input type="email" name="email" placeholder="O seu email" required style="flex-grow:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:999px;padding:0.625rem 1rem;color:#ffffff;font-family:'Hanken Grotesk',system-ui;font-size:0.8rem;outline:none;">
+          <button type="submit" class="btn-primary" style="padding:0.625rem 1.25rem;font-size:0.8rem;">Subscrever</button>
+        </form>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.08);padding:1.75rem 0;">
+      <p style="font-family:'Hanken Grotesk',system-ui;font-size:0.8rem;color:rgba(255,255,255,0.28);text-align:center;">© 2026 Rijocer. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- BOTÕES FLUTUANTES -->
+<a href="https://wa.me/351966701965" target="_blank" aria-label="WhatsApp" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:50;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.45);transition:transform 0.2s ease;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#06250f"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.553 4.112 1.522 5.84L0 24l6.335-1.497A11.956 11.956 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.003-1.368l-.36-.213-3.76.888.94-3.661-.234-.376A9.818 9.818 0 1 1 12 21.818z"/></svg>
+</a>
+<a href="tel:+351966701965" aria-label="Ligar" style="position:fixed;bottom:5.5rem;right:1.5rem;z-index:50;width:56px;height:56px;border-radius:50%;background:#E8820C;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(232,130,12,0.45);transition:transform 0.2s ease;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
+</a>
+
+<script>
+(function(){
+  var header = document.querySelector('header');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 24){ header.classList.add('scrolled'); }
+    else { header.classList.remove('scrolled'); }
+  }, {passive:true});
+
+  var reveals = document.querySelectorAll('.reveal');
+  var revealObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+  reveals.forEach(function(el, i){
+    el.style.transitionDelay = ((i % 4) * 70) + 'ms';
+    revealObs.observe(el);
+  });
+
+  function animateCounter(el){
+    var target = parseInt(el.dataset.target, 10);
+    var suffix = el.dataset.suffix || '';
+    var duration = 1800;
+    var start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(ease * target) + suffix;
+      if(progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counterObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ animateCounter(e.target); counterObs.unobserve(e.target); }
+    });
+  }, {threshold:0.5});
+  document.querySelectorAll('.counter').forEach(function(el){ counterObs.observe(el); });
+
+  var track = document.getElementById('marqueeTrack');
+  if(track){ track.innerHTML += track.innerHTML; }
+
+  var hamBtn = document.getElementById('hamBtn');
+  var mobileNav = document.getElementById('mobileNav');
+  if(hamBtn && mobileNav){
+    hamBtn.addEventListener('click', function(){
+      hamBtn.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+    });
+    document.querySelectorAll('.mobile-link').forEach(function(link){
+      link.addEventListener('click', function(){
+        hamBtn.classList.remove('open');
+        mobileNav.classList.remove('open');
+      });
+    });
+  }
+
+  var form = document.getElementById('contactForm');
+  var success = document.getElementById('formSuccess');
+  if(form && success){
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      form.style.display = 'none';
+      success.style.display = 'block';
+    });
+  }
+})();
+</script>
+</body>
+</html>

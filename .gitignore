@@ -1,0 +1,7 @@
+# Vercel — cada pasta de cliente é ligada localmente via CLI (vercel link)
+.vercel/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
