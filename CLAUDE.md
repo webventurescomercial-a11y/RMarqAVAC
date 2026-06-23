@@ -481,6 +481,8 @@ PROIBIDO:
   Heroicons CDN, etc.) — usar sempre SVG inline
 → border-radius em texto ou headlines
 → Box shadows exageradas (máximo: shadow-lg)
+→ Travessão (—) em headlines e H2 — soa a texto gerado por IA;
+  usar ponto final ou reorganizar a frase
 → "Saiba Mais", "Entre em Contacto", "Excelência",
   "Soluções", "Os melhores", "Referência no mercado"
 → Cartões com COR_ACENTO de fundo e nome da empresa
@@ -763,7 +765,9 @@ id="hero"
   diretamente no H1
 
 → H1 obrigatório:
-  "[Profissão] em [Zona] — [Serviço Principal]"
+  "[Profissão] em [Zona]. [Serviço Principal]"
+  PROIBIDO usar travessão (—) em headlines — soa a texto gerado por IA.
+  Usar ponto final como separador natural.
   1 palavra em COR_ACENTO via <span>
   font-headline, clamp responsivo (~2.5rem mobile / ~4.5rem desktop)
   max-width RESTRITIVO no próprio elemento (~16ch / ~14 caracteres
