@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-PT" style="scroll-behavior:smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Instalações elétricas, telecomunicações e construção civil em Foros de Amora, Setúbal. Orçamento gratuito.">
+<title>Alturalternativa — Eletricista e Construção em Foros de Amora</title>
+<meta property="og:title" content="Alturalternativa — Eletricista e Construção em Foros de Amora">
+<meta property="og:description" content="Instalações elétricas, telecomunicações e construção civil em Foros de Amora, Setúbal. Orçamento gratuito.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        headline: ['Bricolage Grotesque', 'system-ui', 'sans-serif'],
+        body: ['Hanken Grotesk', 'system-ui', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body { overflow-x: hidden; font-family: 'Hanken Grotesk', system-ui, sans-serif; }
+header { background: transparent; transition: background 0.35s ease, box-shadow 0.35s ease; }
+header.scrolled { background: rgba(250,247,242,0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(28,20,16,0.08); box-shadow: 0 2px 16px rgba(28,20,16,0.06); }
+.nav-link { color: #ffffff; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 600; font-size: 1.0625rem; position: relative; text-decoration: none; transition: color 0.25s; }
+.nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #E07B20; transition: width 0.25s ease; }
+.nav-link:hover::after { width: 100%; }
+header.scrolled .nav-link { color: #1C1410; }
+.nav-brand { color: #ffffff; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 1.5rem; text-decoration: none; transition: color 0.35s; }
+header.scrolled .nav-brand { color: #1C1410; }
+.hamburger-line { display: block; width: 24px; height: 2px; background: #ffffff; transition: all 0.3s ease; }
+header.scrolled .hamburger-line { background: #1C1410; }
+.mobile-nav { position: fixed; top: 80px; left: 0; right: 0; background: rgba(250,247,242,0.96); backdrop-filter: blur(16px); transform: translateY(-130%); transition: transform 0.35s cubic-bezier(0.22,1,0.36,1); z-index: 90; padding: 2rem 1.5rem; }
+.mobile-nav.open { transform: translateY(0); }
+.mobile-nav .nav-link { color: #1C1410; display: block; padding: 0.75rem 0; font-size: 1.125rem; border-bottom: 1px solid rgba(28,20,16,0.08); }
+.service-card { transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), border-color 0.3s, box-shadow 0.3s; }
+.service-card:hover { transform: translateY(-6px); border-color: #E07B20 !important; box-shadow: 0 20px 40px rgba(224,123,32,0.15); }
+.service-card:hover .card-img { transform: scale(1.05); }
+.service-card:hover .card-arrow { transform: translateX(4px); }
+.card-img { transition: transform 0.3s cubic-bezier(0.22,1,0.36,1); }
+.card-arrow { transition: transform 0.3s ease; display: inline-block; }
+@keyframes reviews-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.reviews-track { display: flex; gap: 1.5rem; animation: reviews-scroll 32s linear infinite; width: max-content; }
+.reviews-track:hover { animation-play-state: paused; }
+.reviews-mask { mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%); -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%); overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .reviews-track { animation: none; } }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.floating-btn { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.floating-btn:hover { transform: scale(1.08); }
+.hamburger-open .hline-1 { transform: translateY(8px) rotate(45deg); }
+.hamburger-open .hline-2 { opacity: 0; }
+.hamburger-open .hline-3 { transform: translateY(-8px) rotate(-45deg); }
+</style>
+</head>
+<body style="background:#FAF7F2;color:#1C1410;">
+
+<header id="inicio" class="fixed top-0 left-0 right-0 z-[100]">
+  <div class="max-w-[80rem] mx-auto px-6 flex items-center justify-between" style="height:80px;">
+    <a href="#inicio" class="nav-brand flex items-center gap-2.5">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+        <rect width="34" height="34" rx="9" fill="#E07B20"/>
+        <path d="M21 5L11 18H17.5L14 29L24 16H17.5Z" fill="white"/>
+      </svg>
+      Alturalternativa
+    </a>
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="#inicio" class="nav-link">Início</a>
+      <a href="#diferenciais" class="nav-link">Porquê a Alturalternativa</a>
+      <a href="#servicos" class="nav-link">Serviços</a>
+      <a href="#reviews" class="nav-link">Reviews</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <a href="#contacto" class="hidden md:inline-flex items-center px-6 py-3 rounded-full font-headline font-bold text-sm transition-all duration-[250ms]" style="background:#E07B20;color:#fff;" onmouseover="this.style.background='#C46A18';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#E07B20';this.style.transform='translateY(0)'">Solicitar Orçamento</a>
+      <button id="hamburger" class="md:hidden flex flex-col gap-[6px] p-2" aria-label="Menu">
+        <span class="hline-1 hamburger-line"></span>
+        <span class="hline-2 hamburger-line"></span>
+        <span class="hline-3 hamburger-line"></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobileNav" class="mobile-nav md:hidden">
+    <a href="#inicio" class="nav-link mobile-nav-link">Início</a>
+    <a href="#diferenciais" class="nav-link mobile-nav-link">Porquê a Alturalternativa</a>
+    <a href="#servicos" class="nav-link mobile-nav-link">Serviços</a>
+    <a href="#reviews" class="nav-link mobile-nav-link">Reviews</a>
+    <a href="#contacto" class="mobile-nav-link inline-flex items-center mt-4 px-6 py-3 rounded-full font-headline font-bold text-sm" style="background:#E07B20;color:#fff;">Solicitar Orçamento</a>
+  </div>
+</header>
+
+<section id="hero" style="background:#18120C;position:relative;padding-top:8rem;padding-bottom:5rem;">
+  <div style="position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1600&q=80');background-size:cover;background-position:center;opacity:0.35;"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,18,12,0.78) 0%,rgba(24,18,12,0.92) 100%);"></div>
+  <div class="max-w-[80rem] mx-auto px-6 relative">
+    <div class="max-w-2xl">
+      <h1 class="font-headline text-white leading-[1.05] tracking-[-0.03em] mb-6" style="font-size:clamp(2.5rem,5vw,4.5rem);max-width:16ch;font-weight:800;">Eletricista e Construção em Foros de Amora — Instalações que <span style="color:#E07B20;">Funcionam</span></h1>
+      <p class="font-body text-white mb-8" style="font-size:1.125rem;max-width:460px;opacity:0.8;">Instalações elétricas, telecomunicações e obras civis na zona de Setúbal. Profissionais com rigor e resposta rápida.</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#contacto" class="inline-flex items-center px-8 py-4 rounded-full font-headline font-bold transition-all duration-[250ms]" style="background:#E07B20;color:#fff;font-size:1rem;" onmouseover="this.style.background='#C46A18';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#E07B20';this.style.transform='translateY(0)'">Solicitar Orçamento</a>
+        <a href="https://wa.me/351964032964" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-8 py-4 rounded-full font-headline font-bold transition-all duration-[250ms]" style="background:#25D366;color:#06250f;font-size:1rem;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="mt-16 pt-8" style="border-top:1px solid rgba(255,255,255,0.15);">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-0">
+        <div class="text-center py-6 md:py-0 md:border-r" style="border-color:rgba(255,255,255,0.12);">
+          <div class="font-headline font-bold counter" data-target="10" data-suffix="+" style="color:#E07B20;font-size:clamp(3rem,5vw,4.5rem);line-height:1;">0+</div>
+          <div class="mt-[0.9rem] font-body uppercase tracking-wider text-sm" style="color:rgba(255,255,255,0.6);">anos de experiência</div>
+        </div>
+        <div class="text-center py-6 md:py-0 md:border-r border-t md:border-t-0" style="border-color:rgba(255,255,255,0.12);">
+          <div class="font-headline font-bold counter" data-target="500" data-suffix="+" style="color:#E07B20;font-size:clamp(3rem,5vw,4.5rem);line-height:1;">0+</div>
+          <div class="mt-[0.9rem] font-body uppercase tracking-wider text-sm" style="color:rgba(255,255,255,0.6);">obras concluídas</div>
+        </div>
+        <div class="text-center py-6 md:py-0 border-t md:border-t-0" style="border-color:rgba(255,255,255,0.12);">
+          <div class="font-headline font-bold" style="color:#E07B20;font-size:clamp(3rem,5vw,4.5rem);line-height:1;">24h</div>
+          <div class="mt-[0.9rem] font-body uppercase tracking-wider text-sm" style="color:rgba(255,255,255,0.6);">resposta a orçamentos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="diferenciais" style="background:#FAF7F2;padding:6rem 0;">
+  <div class="max-w-[80rem] mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+      <div class="relative reveal">
+        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=900&q=80" alt="Eletricista profissional em trabalho" class="w-full object-cover rounded-[1.5rem]" style="filter:grayscale(25%) contrast(1.05);height:520px;" loading="lazy">
+        <div class="absolute -bottom-6 rounded-[1rem] p-5 shadow-lg" style="right:-1rem;background:#18120C;min-width:180px;">
+          <div class="font-headline font-extrabold" style="color:#E07B20;font-size:2.25rem;line-height:1;">+10 anos</div>
+          <div class="font-body mt-1 text-sm" style="color:rgba(255,255,255,0.65);">a servir Foros de Amora</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="text-xs font-bold uppercase tracking-wider mb-4" style="color:#E07B20;">Porquê a Alturalternativa</p>
+        <h2 class="font-headline font-extrabold leading-[1.05] tracking-[-0.02em] mb-6" style="font-size:clamp(2rem,3.5vw,2.75rem);color:#1C1410;">Experiência local,<br>resultados reais</h2>
+        <p class="font-body mb-10" style="color:#6B5C4E;font-size:1.0625rem;line-height:1.7;">Uma empresa sediada em Foros de Amora com capacidade para resolver elétrico, telecomunicações e obras civis sem recorrer a subcontratação.</p>
+        <div class="flex flex-col gap-7">
+          <div class="flex gap-4 items-start">
+            <div class="shrink-0 flex items-center justify-center rounded-xl" style="width:46px;height:46px;background:rgba(224,123,32,0.1);border:1px solid rgba(224,123,32,0.22);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E07B20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div>
+              <h3 class="font-headline font-bold mb-1" style="font-size:1.125rem;color:#1C1410;">Três serviços numa empresa</h3>
+              <p class="font-body" style="color:#6B5C4E;line-height:1.65;">Elétrico, telecomunicações e construção civil sob o mesmo teto. Menos fornecedores, mais coordenação e obras mais rápidas.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="shrink-0 flex items-center justify-center rounded-xl" style="width:46px;height:46px;background:rgba(224,123,32,0.1);border:1px solid rgba(224,123,32,0.22);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E07B20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </div>
+            <div>
+              <h3 class="font-headline font-bold mb-1" style="font-size:1.125rem;color:#1C1410;">Conhecemos Setúbal</h3>
+              <p class="font-body" style="color:#6B5C4E;line-height:1.65;">Anos de trabalho em Foros de Amora e arredores. Sabemos o que a zona exige e respondemos com rapidez quando é preciso.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="shrink-0 flex items-center justify-center rounded-xl" style="width:46px;height:46px;background:rgba(224,123,32,0.1);border:1px solid rgba(224,123,32,0.22);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E07B20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h3 class="font-headline font-bold mb-1" style="font-size:1.125rem;color:#1C1410;">Obra certificada</h3>
+              <p class="font-body" style="color:#6B5C4E;line-height:1.65;">Todas as instalações elétricas cumprem as normas DGEG e incluem documentação de conformidade para a sua tranquilidade.</p>
+            </div>
+          </div>
+        </div>
+        <a href="#contacto" class="inline-flex items-center mt-10 px-8 py-4 rounded-full font-headline font-bold transition-all duration-[250ms]" style="background:#E07B20;color:#fff;" onmouseover="this.style.background='#C46A18';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#E07B20';this.style.transform='translateY(0)'">Solicitar Orçamento</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos" style="background:#F3EDE3;padding:6rem 0;">
+  <div class="max-w-[80rem] mx-auto px-6">
+    <div class="max-w-xl mb-14 reveal section-head">
+      <p class="text-xs font-bold uppercase tracking-wider mb-4" style="color:#E07B20;">O que fazemos</p>
+      <h2 class="font-headline font-extrabold leading-[1.05] tracking-[-0.02em] mb-4" style="font-size:clamp(2rem,3.5vw,2.75rem);color:#1C1410;">Os nossos serviços</h2>
+      <p class="font-body" style="color:#6B5C4E;font-size:1.0625rem;line-height:1.7;">Da instalação elétrica à obra civil, temos a equipa certa para cada trabalho em Foros de Amora e toda a zona de Setúbal.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="service-card rounded-2xl overflow-hidden border" style="background:#FAF7F2;border-color:rgba(28,20,16,0.1);">
+        <div class="relative overflow-hidden" style="height:220px;">
+          <img src="https://images.unsplash.com/photo-1751486289947-4f5f5961b3aa?w=800&q=80" alt="Tomada desmontada com cablagem à vista" class="card-img w-full h-full object-cover" loading="lazy">
+          <div class="absolute bottom-4 left-4 flex items-center justify-center rounded-xl" style="width:46px;height:46px;background:rgba(24,18,12,0.65);backdrop-filter:blur(6px);border:1px solid rgba(224,123,32,0.4);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E07B20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+          </div>
+        </div>
+        <div style="padding:1.75rem;">
+          <h3 class="font-headline font-bold mb-2" style="font-size:1.25rem;color:#1C1410;">Instalações Elétricas</h3>
+          <p class="font-body mb-4" style="color:#6B5C4E;line-height:1.65;">Instalações completas em habitações, escritórios e espaços comerciais. Quadros elétricos, tomadas, circuitos e iluminação com rigor técnico.</p>
+          <a href="#contacto" class="inline-flex items-center gap-1 font-body font-semibold text-sm" style="color:#E07B20;">Ver detalhes <span class="card-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </div>
+      </div>
+      <div class="service-card rounded-2xl overflow-hidden border" style="background:#FAF7F2;border-color:rgba(28,20,16,0.1);">
+        <div class="relative overflow-hidden" style="height:220px;">
+          <img src="https://images.unsplash.com/photo-1549109926-58f039549485?w=800&q=80" alt="Câmara de videovigilância branca na parede" class="card-img w-full h-full object-cover" loading="lazy">
+          <div class="absolute bottom-4 left-4 flex items-center justify-center rounded-xl" style="width:46px;height:46px;background:rgba(24,18,12,0.65);backdrop-filter:blur(6px);border:1px solid rgba(224,123,32,0.4);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E07B20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h2M8 11h2M8 15h2M14 7h2M14 11h2M14 15h2"/></svg>
+          </div>
+        </div>
+        <div style="padding:1.75rem;">
+          <h3 class="font-headline font-bold mb-2" style="font-size:1.25rem;color:#1C1410;">Telecomunicações</h3>
+          <p class="font-body mb-4" style="color:#6B5C4E;line-height:1.65;">Redes estruturadas, videovigilância, sistemas de alarme e infraestruturas de telecomunicações para habitações e empresas.</p>
+          <a href="#contacto" class="inline-flex items-center gap-1 font-body font-semibold text-sm" style="color:#E07B20;">Ver detalhes <span class="card-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </div>
+      </div>
+      <div class="service-card rounded-2xl overflow-hidden border" style="background:#FAF7F2;border-color:rgba(28,20,16,0.1);">
+        <div class="relative overflow-hidden" style="height:220px;">
+          <img src="https://images.unsplash.com/photo-1717386255773-1e3037c81788?w=800&q=80" alt="Máquina grande num pavilhão industrial" class="card-img w-full h-full object-cover" loading="lazy">
+          <div class="absolute bottom-4 left-4 flex items-center justify-center rounded-xl" style="width:46px;height:46px;background:rgba(24,18,12,0.65);backdrop-filter:blur(6px);border:1px solid rgba(224,123,32,0.4);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E07B20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M15 21V9h4a2 2 0 0 1 2 2v10M7 7h4M7 11h4M7 15h4"/></svg>
+          </div>
+        </div>
+        <div style="padding:1.75rem;">
+          <h3 class="font-headline font-bold mb-2" style="font-size:1.25rem;color:#1C1410;">Construção Civil</h3>
+          <p class="font-body mb-4" style="color:#6B5C4E;line-height:1.65;">Obras de construção e remodelação em habitações e espaços comerciais. Da fundação ao acabamento, com planeamento e rigor.</p>
+          <a href="#contacto" class="inline-flex items-center gap-1 font-body font-semibold text-sm" style="color:#E07B20;">Ver detalhes <span class="card-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="background:#FAF7F2;padding:6rem 0;">
+  <div class="max-w-[80rem] mx-auto px-6">
+    <div class="text-center mb-12 reveal section-head">
+      <p class="text-xs font-bold uppercase tracking-wider mb-4" style="color:#E07B20;">Reviews</p>
+      <h2 class="font-headline font-extrabold leading-[1.05] tracking-[-0.02em] mb-4" style="font-size:clamp(2rem,3.5vw,2.75rem);color:#1C1410;">O que dizem os nossos clientes</h2>
+      <p class="font-body" style="color:#6B5C4E;">★★★★★ 4.9 · com base em avaliações de clientes</p>
+    </div>
+  </div>
+  <div class="reviews-mask" style="padding:0.5rem 0;">
+    <div id="reviewsTrack" class="reviews-track" style="padding:0.5rem 0;">
+      <figure class="shrink-0 rounded-2xl p-7" style="width:360px;background:#FAF7F2;box-shadow:0 4px 24px rgba(28,20,16,0.08);border:1px solid rgba(28,20,16,0.07);">
+        <div style="color:#E07B20;margin-bottom:0.75rem;">★★★★★</div>
+        <blockquote class="font-body mb-5" style="color:#1C1410;line-height:1.7;">"Chamei a Alturalternativa para uma instalação elétrica nova na moradia em Foros de Amora. Vieram no dia seguinte, orçamentaram com clareza e o trabalho ficou impecável. Recomendo sem hesitar."</blockquote>
+        <figcaption class="flex items-center gap-3">
+          <div class="flex items-center justify-center rounded-full font-headline font-bold text-sm" style="width:42px;height:42px;background:rgba(224,123,32,0.12);border:1px solid rgba(224,123,32,0.22);color:#E07B20;">JM</div>
+          <div><div class="font-body font-semibold text-sm" style="color:#1C1410;">João M.</div><div class="font-body text-xs" style="color:#6B5C4E;">Cliente particular · Foros de Amora</div></div>
+        </figcaption>
+      </figure>
+      <figure class="shrink-0 rounded-2xl p-7" style="width:360px;background:#FAF7F2;box-shadow:0 4px 24px rgba(28,20,16,0.08);border:1px solid rgba(28,20,16,0.07);">
+        <div style="color:#E07B20;margin-bottom:0.75rem;">★★★★★</div>
+        <blockquote class="font-body mb-5" style="color:#1C1410;line-height:1.7;">"Tivemos uma avaria elétrica no escritório em Setúbal e a equipa respondeu em menos de duas horas. Profissionais, rápidos e com documentação de tudo o que fizeram."</blockquote>
+        <figcaption class="flex items-center gap-3">
+          <div class="flex items-center justify-center rounded-full font-headline font-bold text-sm" style="width:42px;height:42px;background:rgba(224,123,32,0.12);border:1px solid rgba(224,123,32,0.22);color:#E07B20;">AS</div>
+          <div><div class="font-body font-semibold text-sm" style="color:#1C1410;">Ana S.</div><div class="font-body text-xs" style="color:#6B5C4E;">Empresa · Setúbal</div></div>
+        </figcaption>
+      </figure>
+      <figure class="shrink-0 rounded-2xl p-7" style="width:360px;background:#FAF7F2;box-shadow:0 4px 24px rgba(28,20,16,0.08);border:1px solid rgba(28,20,16,0.07);">
+        <div style="color:#E07B20;margin-bottom:0.75rem;">★★★★★</div>
+        <blockquote class="font-body mb-5" style="color:#1C1410;line-height:1.7;">"Contratei para instalar câmaras e alarme na loja. Explicaram tudo bem antes de começar, o preço foi o que disseram e o sistema funciona na perfeição. Muito satisfeito."</blockquote>
+        <figcaption class="flex items-center gap-3">
+          <div class="flex items-center justify-center rounded-full font-headline font-bold text-sm" style="width:42px;height:42px;background:rgba(224,123,32,0.12);border:1px solid rgba(224,123,32,0.22);color:#E07B20;">CR</div>
+          <div><div class="font-body font-semibold text-sm" style="color:#1C1410;">Carlos R.</div><div class="font-body text-xs" style="color:#6B5C4E;">Comércio · Almada</div></div>
+        </figcaption>
+      </figure>
+      <figure class="shrink-0 rounded-2xl p-7" style="width:360px;background:#FAF7F2;box-shadow:0 4px 24px rgba(28,20,16,0.08);border:1px solid rgba(28,20,16,0.07);">
+        <div style="color:#E07B20;margin-bottom:0.75rem;">★★★★★</div>
+        <blockquote class="font-body mb-5" style="color:#1C1410;line-height:1.7;">"Fizeram a remodelação elétrica e parte da obra civil na minha casa em Foros de Amora. Tudo coordenado pela mesma empresa, sem stress. O resultado superou as expectativas."</blockquote>
+        <figcaption class="flex items-center gap-3">
+          <div class="flex items-center justify-center rounded-full font-headline font-bold text-sm" style="width:42px;height:42px;background:rgba(224,123,32,0.12);border:1px solid rgba(224,123,32,0.22);color:#E07B20;">MF</div>
+          <div><div class="font-body font-semibold text-sm" style="color:#1C1410;">Margarida F.</div><div class="font-body text-xs" style="color:#6B5C4E;">Cliente particular · Foros de Amora</div></div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" style="background:#18120C;padding:6rem 0;position:relative;overflow:hidden;">
+  <div style="position:absolute;top:-80px;right:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(224,123,32,0.10) 0%,transparent 70%);pointer-events:none;"></div>
+  <div class="max-w-[80rem] mx-auto px-6 relative">
+    <div class="grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-14 items-start">
+      <div class="reveal contact-info">
+        <p class="text-xs font-bold uppercase tracking-wider mb-4" style="color:#E07B20;">Contacto</p>
+        <h2 class="font-headline font-extrabold leading-[1.05] tracking-[-0.02em] mb-5" style="font-size:clamp(2rem,3.5vw,2.75rem);color:#fff;">Peça já o seu orçamento sem compromisso</h2>
+        <p class="font-body mb-8" style="color:rgba(255,255,255,0.65);line-height:1.7;">Resposta em até 24 horas. Deslocamo-nos a Foros de Amora e toda a zona de Setúbal para avaliar o trabalho no local.</p>
+        <div class="flex flex-col gap-4 mb-8">
+          <a href="tel:+351964032964" class="flex items-center gap-3 font-body" style="color:rgba(255,255,255,0.85);text-decoration:none;">
+            <div class="shrink-0 flex items-center justify-center rounded-xl" style="width:44px;height:44px;background:rgba(224,123,32,0.12);border:1px solid rgba(224,123,32,0.22);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E07B20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
+            </div>
+            964 032 964
+          </a>
+          <a href="mailto:julioduarte001@hotmail.com" class="flex items-center gap-3 font-body" style="color:rgba(255,255,255,0.85);text-decoration:none;">
+            <div class="shrink-0 flex items-center justify-center rounded-xl" style="width:44px;height:44px;background:rgba(224,123,32,0.12);border:1px solid rgba(224,123,32,0.22);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E07B20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </div>
+            julioduarte001@hotmail.com
+          </a>
+          <div class="flex items-center gap-3 font-body" style="color:rgba(255,255,255,0.85);">
+            <div class="shrink-0 flex items-center justify-center rounded-xl" style="width:44px;height:44px;background:rgba(224,123,32,0.12);border:1px solid rgba(224,123,32,0.22);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E07B20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </div>
+            Foros de Amora
+          </div>
+        </div>
+        <a href="https://wa.me/351964032964" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-headline font-bold transition-all duration-[250ms]" style="background:#25D366;color:#06250f;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+      <div class="reveal contact-form">
+        <div id="formContainer" class="rounded-[1.5rem] p-8" style="background:#241A12;border:1px solid rgba(255,255,255,0.08);">
+          <form action="https://formspree.io/f/demo" method="POST" id="contactForm">
+            <div class="mb-5">
+              <label class="block font-body text-sm font-medium mb-2" style="color:rgba(255,255,255,0.7);">Nome</label>
+              <input type="text" name="nome" required class="w-full font-body bg-transparent py-3 outline-none" style="color:#fff;border:none;border-bottom:1px solid rgba(255,255,255,0.12);font-size:1rem;" onfocus="this.style.borderBottomColor='#E07B20'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.12)'">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+              <div>
+                <label class="block font-body text-sm font-medium mb-2" style="color:rgba(255,255,255,0.7);">Telefone</label>
+                <input type="tel" name="telefone" class="w-full font-body bg-transparent py-3 outline-none" style="color:#fff;border:none;border-bottom:1px solid rgba(255,255,255,0.12);font-size:1rem;" onfocus="this.style.borderBottomColor='#E07B20'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.12)'">
+              </div>
+              <div>
+                <label class="block font-body text-sm font-medium mb-2" style="color:rgba(255,255,255,0.7);">Email</label>
+                <input type="email" name="email" class="w-full font-body bg-transparent py-3 outline-none" style="color:#fff;border:none;border-bottom:1px solid rgba(255,255,255,0.12);font-size:1rem;" onfocus="this.style.borderBottomColor='#E07B20'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.12)'">
+              </div>
+            </div>
+            <div class="mb-8">
+              <label class="block font-body text-sm font-medium mb-2" style="color:rgba(255,255,255,0.7);">Mensagem</label>
+              <textarea name="mensagem" rows="4" required class="w-full font-body bg-transparent py-3 outline-none resize-none" style="color:#fff;border:none;border-bottom:1px solid rgba(255,255,255,0.12);font-size:1rem;" onfocus="this.style.borderBottomColor='#E07B20'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.12)'"></textarea>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="px-8 py-3.5 rounded-full font-headline font-bold transition-all duration-[250ms]" style="background:#E07B20;color:#fff;" onmouseover="this.style.background='#C46A18';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#E07B20';this.style.transform='translateY(0)'">Enviar pedido</button>
+            </div>
+          </form>
+          <div id="formSuccess" class="hidden text-center py-8">
+            <p class="font-body font-semibold" style="color:rgba(255,255,255,0.9);">Pedido enviado. Entraremos em contacto em breve.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-14 rounded-2xl overflow-hidden reveal" style="height:300px;border:1px solid rgba(255,255,255,0.08);">
+      <iframe src="https://maps.google.com/maps?q=Rua+Antero+de+Quental+3,+2845-220+Foros+de+Amora,+Portugal&output=embed&z=16" width="100%" height="100%" style="border:0;filter:invert(90%) hue-rotate(180deg);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Localização Alturalternativa"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#100D08;padding:5rem 0 0;">
+  <div class="max-w-[80rem] mx-auto px-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
+      <div>
+        <div class="flex items-center gap-2.5 mb-3">
+          <svg width="32" height="32" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+            <rect width="34" height="34" rx="9" fill="#E07B20"/>
+            <path d="M21 5L11 18H17.5L14 29L24 16H17.5Z" fill="white"/>
+          </svg>
+          <span class="font-headline font-extrabold text-2xl" style="color:#FAF7F2;">Alturalternativa</span>
+        </div>
+        <p class="font-body text-sm" style="color:rgba(255,255,255,0.5);line-height:1.7;">Instalações elétricas, telecomunicações e construção civil em Foros de Amora e zona de Setúbal.</p>
+      </div>
+      <div>
+        <p class="font-headline font-bold text-sm uppercase tracking-wider mb-4" style="color:rgba(255,255,255,0.35);">Navegação</p>
+        <ul class="flex flex-col gap-2">
+          <li><a href="#inicio" class="font-body text-sm" style="color:rgba(255,255,255,0.6);text-decoration:none;" onmouseover="this.style.color='#E07B20'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Início</a></li>
+          <li><a href="#diferenciais" class="font-body text-sm" style="color:rgba(255,255,255,0.6);text-decoration:none;" onmouseover="this.style.color='#E07B20'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Porquê a Alturalternativa</a></li>
+          <li><a href="#servicos" class="font-body text-sm" style="color:rgba(255,255,255,0.6);text-decoration:none;" onmouseover="this.style.color='#E07B20'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Serviços</a></li>
+          <li><a href="#reviews" class="font-body text-sm" style="color:rgba(255,255,255,0.6);text-decoration:none;" onmouseover="this.style.color='#E07B20'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Reviews</a></li>
+          <li><a href="#contacto" class="font-body text-sm" style="color:rgba(255,255,255,0.6);text-decoration:none;" onmouseover="this.style.color='#E07B20'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-headline font-bold text-sm uppercase tracking-wider mb-4" style="color:rgba(255,255,255,0.35);">Contacto</p>
+        <ul class="flex flex-col gap-2">
+          <li><a href="tel:+351964032964" class="font-body text-sm" style="color:rgba(255,255,255,0.6);text-decoration:none;">964 032 964</a></li>
+          <li><a href="mailto:julioduarte001@hotmail.com" class="font-body text-sm" style="color:rgba(255,255,255,0.6);text-decoration:none;">julioduarte001@hotmail.com</a></li>
+          <li><span class="font-body text-sm" style="color:rgba(255,255,255,0.6);">Foros de Amora, Setúbal</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-headline font-bold text-sm uppercase tracking-wider mb-4" style="color:rgba(255,255,255,0.35);">Novidades</p>
+        <p class="font-body text-sm mb-4" style="color:rgba(255,255,255,0.5);">Receba dicas e informação sobre as nossas obras.</p>
+        <form action="https://formspree.io/f/demo" method="POST" class="flex gap-2">
+          <input type="email" name="email" placeholder="O seu email" class="flex-1 font-body text-sm bg-transparent px-3 py-2.5 rounded-lg outline-none" style="color:#fff;border:1px solid rgba(255,255,255,0.12);font-size:0.875rem;" onfocus="this.style.borderColor='#E07B20'" onblur="this.style.borderColor='rgba(255,255,255,0.12)'">
+          <button type="submit" class="px-4 py-2.5 rounded-lg font-headline font-bold text-sm" style="background:#E07B20;color:#fff;" onmouseover="this.style.background='#C46A18'" onmouseout="this.style.background='#E07B20'">OK</button>
+        </form>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.08);padding:1.5rem 0;">
+      <p class="font-body text-sm" style="color:rgba(255,255,255,0.35);">© 2026 Alturalternativa, Unipessoal, Lda. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/351964032964" target="_blank" rel="noopener" class="floating-btn fixed z-50 flex items-center justify-center rounded-full shadow-lg" style="bottom:1.5rem;right:1.5rem;width:56px;height:56px;background:#25D366;" aria-label="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<a href="tel:+351964032964" class="floating-btn fixed z-50 flex items-center justify-center rounded-full shadow-lg" style="bottom:5.5rem;right:1.5rem;width:56px;height:56px;background:#E07B20;" aria-label="Ligar">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
+</a>
+
+<script>
+(function(){
+  var header = document.querySelector('header');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 24){ header.classList.add('scrolled'); }
+    else { header.classList.remove('scrolled'); }
+  }, {passive:true});
+
+  var hamburger = document.getElementById('hamburger');
+  var mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', function(){
+    hamburger.classList.toggle('hamburger-open');
+    mobileNav.classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-nav-link').forEach(function(link){
+    link.addEventListener('click', function(){
+      hamburger.classList.remove('hamburger-open');
+      mobileNav.classList.remove('open');
+    });
+  });
+
+  var revealEls = document.querySelectorAll('.reveal');
+  var revealObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        var el = entry.target;
+        var idx = Array.from(revealEls).indexOf(el);
+        var delay = (idx % 4) * 70;
+        if(delay > 210) delay = 210;
+        setTimeout(function(){ el.classList.add('visible'); }, delay);
+        revealObs.unobserve(el);
+      }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+  revealEls.forEach(function(el){ revealObs.observe(el); });
+
+  var counters = document.querySelectorAll('.counter');
+  var counterObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        var el = entry.target;
+        var target = parseInt(el.getAttribute('data-target'));
+        var suffix = el.getAttribute('data-suffix') || '';
+        var duration = 1800;
+        var startTime = null;
+        function animate(ts){
+          if(!startTime) startTime = ts;
+          var progress = Math.min((ts - startTime) / duration, 1);
+          var ease = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(ease * target) + suffix;
+          if(progress < 1){ requestAnimationFrame(animate); }
+          else { el.textContent = target + suffix; }
+        }
+        requestAnimationFrame(animate);
+        counterObs.unobserve(el);
+      }
+    });
+  }, {threshold:0.5});
+  counters.forEach(function(el){ counterObs.observe(el); });
+
+  var track = document.getElementById('reviewsTrack');
+  if(track){ track.innerHTML = track.innerHTML + track.innerHTML; }
+
+  var contactForm = document.getElementById('contactForm');
+  if(contactForm){
+    contactForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var fd = new FormData(contactForm);
+      fetch(contactForm.action, {method:'POST', body:fd, headers:{'Accept':'application/json'}})
+        .then(function(r){
+          if(r.ok){
+            contactForm.style.display='none';
+            document.getElementById('formSuccess').classList.remove('hidden');
+          }
+        });
+    });
+  }
+})();
+</script>
+</body>
+</html>
