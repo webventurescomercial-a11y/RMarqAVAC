@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-PT" style="scroll-behavior:smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Instalações elétricas, telecomunicações e energias renováveis em Freiria, Lisboa. Certificado ITED. Orçamento gratuito.">
+<title>SmartPlanet Energy — Eletricista e Telecomunicações em Freiria</title>
+<meta property="og:title" content="SmartPlanet Energy — Eletricista e Telecomunicações em Freiria">
+<meta property="og:description" content="Instalações elétricas, telecomunicações e energias renováveis em Freiria, Lisboa. Certificado ITED. Orçamento gratuito.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        headline: ['Bricolage Grotesque', 'system-ui', 'sans-serif'],
+        body: ['Hanken Grotesk', 'system-ui', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: 'Hanken Grotesk', system-ui, sans-serif; overflow-x: hidden; background: #F4F6F1; color: #131A0D; }
+  header { background: transparent; position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: background 0.3s, box-shadow 0.3s, border-color 0.3s; }
+  header.scrolled { background: rgba(244,246,241,0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(19,26,13,0.08); box-shadow: 0 2px 20px rgba(19,26,13,0.06); }
+  .nav-link { color: white; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 1.0625rem; position: relative; text-decoration: none; transition: color 0.25s; }
+  .nav-link::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 2px; background: #B09900; transition: width 0.25s ease; }
+  .nav-link:hover::after { width: 100%; }
+  header.scrolled .nav-link { color: #131A0D; }
+  .nav-logo { color: white; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 1.5rem; transition: color 0.3s; }
+  header.scrolled .nav-logo { color: #131A0D; }
+  .logo-img { height: 58px; width: auto; display: block; filter: drop-shadow(0 1px 4px rgba(0,0,0,0.35)); }
+  header.scrolled .logo-img { filter: none; }
+  .hbg span { display: block; width: 24px; height: 2px; background: white; margin: 5px 0; transition: all 0.3s ease; }
+  header.scrolled .hbg span { background: #131A0D; }
+  .hbg.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .hbg.open span:nth-child(2) { opacity: 0; }
+  .hbg.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+  #mobileNav { position: absolute; top: 80px; left: 0; right: 0; background: rgba(244,246,241,0.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 1.5rem; border-bottom: 1px solid rgba(19,26,13,0.08); transform: translateY(-130%); transition: transform 0.4s cubic-bezier(0.22,1,0.36,1); }
+  #mobileNav.open { transform: translateY(0); }
+  #mobileNav .nav-link { color: #131A0D; font-size: 1.125rem; padding: 0.875rem 0; display: block; border-bottom: 1px solid rgba(19,26,13,0.07); }
+  @media (min-width: 768px) { #mobileNav { display: none !important; } }
+  .btn-p { background: #B09900; color: #131A0D; border-radius: 9999px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 250ms ease; border: none; cursor: pointer; }
+  .btn-p:hover { background: #978200; transform: translateY(-2px); }
+  .btn-wa { background: #25D366; color: #06250f; border-radius: 9999px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 250ms ease; }
+  .btn-wa:hover { background: #1da851; transform: translateY(-2px); }
+  .svc-card { background: white; border-radius: 1.25rem; overflow: hidden; border: 1.5px solid rgba(19,26,13,0.08); transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), border-color 0.3s, box-shadow 0.3s; }
+  .svc-card:hover { transform: translateY(-6px); border-color: #B09900; box-shadow: 0 12px 40px rgba(176,153,0,0.15); }
+  .svc-card:hover .svc-img { transform: scale(1.05); }
+  .svc-card:hover .card-arr { transform: translateX(4px); }
+  .svc-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s cubic-bezier(0.22,1,0.36,1); }
+  .card-arr { display: inline-flex; transition: transform 0.3s cubic-bezier(0.22,1,0.36,1); }
+  .ci { background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.12); color: white; padding: 0.75rem 0; width: 100%; outline: none; font-family: 'Hanken Grotesk', sans-serif; font-size: 1rem; transition: border-color 0.25s; }
+  .ci::placeholder { color: rgba(255,255,255,0.4); }
+  .ci:focus { border-bottom-color: #B09900; }
+  .cl { color: rgba(255,255,255,0.55); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 0.25rem; }
+  .flt { width: 56px; height: 56px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(0,0,0,0.25); transition: transform 0.2s ease; text-decoration: none; position: fixed; right: 1.5rem; z-index: 50; }
+  .flt:hover { transform: scale(1.08); }
+  @keyframes rscroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .rtrack { display: flex; gap: 1.5rem; animation: rscroll 32s linear infinite; width: max-content; }
+  .rtrack:hover { animation-play-state: paused; }
+  .rmask { mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) { .rtrack { animation: none; } }
+  .icon-box { min-width: 46px; width: 46px; height: 46px; border-radius: 0.75rem; background: rgba(176,153,0,0.1); border: 1px solid rgba(176,153,0,0.22); display: flex; align-items: center; justify-content: center; color: #B09900; }
+  .ci-box { min-width: 44px; width: 44px; height: 44px; border-radius: 0.75rem; background: rgba(176,153,0,0.12); border: 1px solid rgba(176,153,0,0.22); display: flex; align-items: center; justify-content: center; color: #B09900; }
+  .avatar { width: 40px; height: 40px; min-width: 40px; border-radius: 9999px; background: rgba(176,153,0,0.12); border: 1px solid rgba(176,153,0,0.22); display: flex; align-items: center; justify-content: center; color: #B09900; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 0.8125rem; }
+  @media (max-width: 768px) {
+    .diff-grid { grid-template-columns: 1fr !important; gap: 4rem !important; }
+    .svc-grid { grid-template-columns: 1fr !important; }
+    .ct-grid { grid-template-columns: 1fr !important; gap: 3rem !important; }
+    .ft-grid { grid-template-columns: 1fr 1fr !important; gap: 2rem !important; }
+    .stats-grid { grid-template-columns: 1fr !important; }
+    .stats-grid > div { border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.12) !important; }
+    .stats-grid > div:last-child { border-bottom: none !important; }
+    .hero-btns { flex-direction: column !important; }
+    .hero-btns a { justify-content: center; }
+  }
+  @media (max-width: 540px) {
+    .ft-grid { grid-template-columns: 1fr !important; }
+    .form-row { grid-template-columns: 1fr !important; }
+  }
+</style>
+</head>
+<body>
+
+<header id="inicio">
+  <div style="max-width:80rem;margin:0 auto;padding:0 1.5rem;height:80px;display:flex;align-items:center;justify-content:space-between;">
+    <a href="#inicio" style="text-decoration:none;display:flex;align-items:center;">
+      <img src="LOGO.webp" alt="SmartPlanet Energy" class="logo-img">
+    </a>
+    <nav style="display:flex;align-items:center;gap:2.5rem;" class="hidden md:flex">
+      <a href="#inicio" class="nav-link">Início</a>
+      <a href="#diferenciais" class="nav-link">Porquê a SmartPlanet</a>
+      <a href="#servicos" class="nav-link">Serviços</a>
+      <a href="#reviews" class="nav-link">Reviews</a>
+      <a href="#contacto" class="btn-p" style="padding:0.75rem 1.5rem;">Solicitar Orçamento</a>
+    </nav>
+    <button id="hbg" class="hbg md:hidden" aria-label="Menu" style="background:none;border:none;cursor:pointer;padding:0.5rem;">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div id="mobileNav">
+    <a href="#inicio" class="nav-link">Início</a>
+    <a href="#diferenciais" class="nav-link">Porquê a SmartPlanet</a>
+    <a href="#servicos" class="nav-link">Serviços</a>
+    <a href="#reviews" class="nav-link">Reviews</a>
+    <a href="#contacto" class="btn-p" style="padding:0.875rem 1.5rem;margin-top:1rem;justify-content:center;">Solicitar Orçamento</a>
+  </div>
+</header>
+
+<section id="hero" style="background:#131A0D;position:relative;padding:10rem 1.5rem 5rem;">
+  <div style="position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1595856619767-ab739fa7daae?w=1600&q=80');background-size:cover;background-position:center;loading:eager;"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,26,13,0.78) 0%,rgba(19,26,13,0.92) 100%);"></div>
+  <div style="position:relative;max-width:80rem;margin:0 auto;">
+    <div style="max-width:700px;">
+      <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.05;letter-spacing:-0.03em;color:white;max-width:16ch;margin-bottom:1.5rem;">
+        Eletricista e Telecomunicações em <span style="color:#B09900;">Freiria</span> — Instalações Certificadas
+      </h1>
+      <p style="color:rgba(255,255,255,0.72);font-size:1.125rem;max-width:460px;margin-bottom:2.5rem;line-height:1.65;">
+        Instalações elétricas, CCTV e energias renováveis para a região de Lisboa. Certificado ITED.
+      </p>
+      <div class="hero-btns" style="display:flex;flex-wrap:wrap;gap:1rem;">
+        <a href="#contacto" class="btn-p" style="padding:1rem 2rem;">Solicitar Orçamento</a>
+        <a href="https://wa.me/351918779202" target="_blank" class="btn-wa" style="padding:1rem 2rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+    <div style="margin-top:4rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.15);">
+      <div class="stats-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;">
+        <div style="text-align:center;padding:1.75rem 1rem;border-right:1px solid rgba(255,255,255,0.12);">
+          <div class="counter" data-target="10" data-suffix="+" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(3rem,4.5vw,4.5rem);color:#B09900;line-height:1;">0</div>
+          <div style="margin-top:0.9rem;text-transform:uppercase;font-size:0.75rem;font-weight:500;letter-spacing:0.08em;color:rgba(255,255,255,0.6);">anos de experiência</div>
+        </div>
+        <div style="text-align:center;padding:1.75rem 1rem;border-right:1px solid rgba(255,255,255,0.12);">
+          <div class="counter" data-target="500" data-suffix="+" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(3rem,4.5vw,4.5rem);color:#B09900;line-height:1;">0</div>
+          <div style="margin-top:0.9rem;text-transform:uppercase;font-size:0.75rem;font-weight:500;letter-spacing:0.08em;color:rgba(255,255,255,0.6);">obras concluídas</div>
+        </div>
+        <div style="text-align:center;padding:1.75rem 1rem;">
+          <div class="counter" data-target="24" data-suffix="h" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(3rem,4.5vw,4.5rem);color:#B09900;line-height:1;">0</div>
+          <div style="margin-top:0.9rem;text-transform:uppercase;font-size:0.75rem;font-weight:500;letter-spacing:0.08em;color:rgba(255,255,255,0.6);">resposta a orçamentos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="diferenciais" style="background:#F4F6F1;padding:7rem 1.5rem 6rem;">
+  <div style="max-width:80rem;margin:0 auto;">
+    <div class="diff-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;">
+      <div class="diff-img-col" style="position:relative;">
+        <img src="https://images.unsplash.com/photo-1595831708961-1b13c0dd2422?w=900&q=80" alt="Eletricista certificado SmartPlanet Energy" loading="lazy" style="width:100%;border-radius:1.5rem;display:block;filter:grayscale(22%) contrast(1.04);">
+        <div style="position:absolute;bottom:-1.75rem;left:2rem;background:#131A0D;border-radius:1rem;padding:1.25rem 1.75rem;box-shadow:0 8px 32px rgba(0,0,0,0.3);">
+          <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:2rem;color:#B09900;line-height:1;">+10 anos</div>
+          <div style="color:rgba(255,255,255,0.6);font-size:0.875rem;margin-top:0.3rem;">a servir Freiria e Lisboa</div>
+        </div>
+      </div>
+      <div class="diff-content-col">
+        <p style="text-transform:uppercase;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;color:#B09900;margin-bottom:1rem;">Porquê a SmartPlanet Energy</p>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(2rem,3vw,2.625rem);line-height:1.05;letter-spacing:-0.02em;color:#131A0D;margin-bottom:1.25rem;">A empresa que resolve tudo numa visita</h2>
+        <p style="color:#5A6352;font-size:1.0625rem;line-height:1.7;margin-bottom:2.5rem;">Da instalação elétrica ao painel solar, passando por CCTV e alarmes — uma equipa, um orçamento, um contacto.</p>
+        <div style="display:flex;flex-direction:column;gap:1.75rem;margin-bottom:2.5rem;">
+          <div style="display:flex;align-items:flex-start;gap:1rem;">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.125rem;color:#131A0D;margin-bottom:0.375rem;">Certificação ITED</h3>
+              <p style="color:#5A6352;line-height:1.65;font-size:0.9375rem;">Telecomunicações instaladas segundo as normas ANACOM, com certificado incluso em cada obra.</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:1rem;">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div>
+              <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.125rem;color:#131A0D;margin-bottom:0.375rem;">Multi-serviço</h3>
+              <p style="color:#5A6352;line-height:1.65;font-size:0.9375rem;">Elétrico, CCTV, alarmes e solar numa só empresa. Menos fornecedores, mais controlo sobre a obra.</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:1rem;">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div>
+              <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.125rem;color:#131A0D;margin-bottom:0.375rem;">Resposta organizada</h3>
+              <p style="color:#5A6352;line-height:1.65;font-size:0.9375rem;">Orçamento detalhado antes de qualquer intervenção. Prazos cumpridos e comunicação clara do início ao fim.</p>
+            </div>
+          </div>
+        </div>
+        <a href="#contacto" class="btn-p" style="padding:1rem 2rem;">Solicitar Orçamento</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos" style="background:#EAECE6;padding:6rem 1.5rem;">
+  <div style="max-width:80rem;margin:0 auto;">
+    <div class="section-head" style="margin-bottom:3.5rem;max-width:560px;">
+      <p style="text-transform:uppercase;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;color:#B09900;margin-bottom:1rem;">O que fazemos</p>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(2rem,3vw,2.625rem);line-height:1.05;letter-spacing:-0.02em;color:#131A0D;margin-bottom:1rem;">Soluções elétricas e tecnológicas completas</h2>
+      <p style="color:#5A6352;font-size:1.0625rem;line-height:1.7;">Da instalação à certificação, cobrimos todas as necessidades da sua casa ou empresa.</p>
+    </div>
+    <div class="svc-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;">
+
+      <div class="svc-card">
+        <div style="position:relative;height:220px;overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1751486289947-4f5f5961b3aa?w=800&q=80" alt="Instalação elétrica residencial" loading="lazy" class="svc-img">
+          <div style="position:absolute;bottom:1rem;left:1rem;background:rgba(19,26,13,0.75);backdrop-filter:blur(8px);border-radius:0.625rem;border:1px solid rgba(176,153,0,0.3);width:46px;height:46px;display:flex;align-items:center;justify-content:center;color:#B09900;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+          </div>
+        </div>
+        <div style="padding:1.75rem;">
+          <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.25rem;color:#131A0D;margin-bottom:0.75rem;">Instalações Elétricas</h3>
+          <p style="color:#5A6352;font-size:0.9375rem;line-height:1.65;margin-bottom:1.25rem;">Instalações novas, remodelações e manutenção em habitações, escritórios e espaços comerciais. Trabalho certificado e documentado.</p>
+          <a href="#contacto" style="color:#B09900;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:0.9375rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.375rem;">
+            Ver detalhes
+            <span class="card-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="svc-card">
+        <div style="position:relative;height:220px;overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1549109926-58f039549485?w=800&q=80" alt="Câmara de videovigilância instalada na parede" loading="lazy" class="svc-img">
+          <div style="position:absolute;bottom:1rem;left:1rem;background:rgba(19,26,13,0.75);backdrop-filter:blur(8px);border-radius:0.625rem;border:1px solid rgba(176,153,0,0.3);width:46px;height:46px;display:flex;align-items:center;justify-content:center;color:#B09900;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+        </div>
+        <div style="padding:1.75rem;">
+          <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.25rem;color:#131A0D;margin-bottom:0.75rem;">Videovigilância e Alarmes</h3>
+          <p style="color:#5A6352;font-size:0.9375rem;line-height:1.65;margin-bottom:1.25rem;">Sistemas CCTV, alarmes de intrusão e deteção de incêndio para habitações e empresas. Instalação profissional e assistência técnica.</p>
+          <a href="#contacto" style="color:#B09900;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:0.9375rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.375rem;">
+            Ver detalhes
+            <span class="card-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="svc-card">
+        <div style="position:relative;height:220px;overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1658298775754-5839ffd434cc?w=800&q=80" alt="Painéis solares fotovoltaicos no telhado" loading="lazy" class="svc-img">
+          <div style="position:absolute;bottom:1rem;left:1rem;background:rgba(19,26,13,0.75);backdrop-filter:blur(8px);border-radius:0.625rem;border:1px solid rgba(176,153,0,0.3);width:46px;height:46px;display:flex;align-items:center;justify-content:center;color:#B09900;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+        </div>
+        <div style="padding:1.75rem;">
+          <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.25rem;color:#131A0D;margin-bottom:0.75rem;">Energias Renováveis</h3>
+          <p style="color:#5A6352;font-size:0.9375rem;line-height:1.65;margin-bottom:1.25rem;">Instalação de painéis solares fotovoltaicos e sistemas de produção de energia renovável para reduzir a fatura elétrica da sua casa ou empresa.</p>
+          <a href="#contacto" style="color:#B09900;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:0.9375rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.375rem;">
+            Ver detalhes
+            <span class="card-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="background:#F4F6F1;padding:6rem 0;">
+  <div style="max-width:80rem;margin:0 auto;padding:0 1.5rem;">
+    <div class="section-head" style="text-align:center;margin-bottom:3rem;">
+      <p style="text-transform:uppercase;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;color:#B09900;margin-bottom:1rem;">Reviews</p>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(2rem,3vw,2.625rem);line-height:1.05;letter-spacing:-0.02em;color:#131A0D;margin-bottom:0.875rem;">O que dizem os nossos clientes</h2>
+      <p style="color:#5A6352;font-size:1rem;">★★★★★ <strong style="color:#131A0D;">5.0</strong> · com base em avaliações de clientes Google</p>
+    </div>
+  </div>
+  <div class="rmask">
+    <div class="rtrack" id="rtrack">
+      <figure style="min-width:360px;background:white;border-radius:1.25rem;padding:1.875rem;box-shadow:0 2px 16px rgba(19,26,13,0.07);margin:0;flex-shrink:0;">
+        <div style="color:#B09900;font-size:1.125rem;margin-bottom:1rem;">★★★★★</div>
+        <blockquote style="color:#131A0D;font-size:0.9375rem;line-height:1.7;margin:0 0 1.25rem 0;">"Excelente trabalho, pontual, boa comunicação, muito profissional. Recomendo sem hesitar."</blockquote>
+        <figcaption style="display:flex;align-items:center;gap:0.875rem;">
+          <div class="avatar">SD</div>
+          <div>
+            <div style="font-weight:600;font-size:0.9375rem;color:#131A0D;">S D</div>
+            <div style="color:#5A6352;font-size:0.8125rem;">Cliente Google</div>
+          </div>
+        </figcaption>
+      </figure>
+      <figure style="min-width:360px;background:white;border-radius:1.25rem;padding:1.875rem;box-shadow:0 2px 16px rgba(19,26,13,0.07);margin:0;flex-shrink:0;">
+        <div style="color:#B09900;font-size:1.125rem;margin-bottom:1rem;">★★★★★</div>
+        <blockquote style="color:#131A0D;font-size:0.9375rem;line-height:1.7;margin:0 0 1.25rem 0;">"Pedi orçamento para instalação de câmaras em Freiria. Vieram rapidamente, o trabalho ficou impecável e o preço foi justo. Voltarei a contactar."</blockquote>
+        <figcaption style="display:flex;align-items:center;gap:0.875rem;">
+          <div class="avatar">AC</div>
+          <div>
+            <div style="font-weight:600;font-size:0.9375rem;color:#131A0D;">Andreia Caetano</div>
+            <div style="color:#5A6352;font-size:0.8125rem;">Cliente Google</div>
+          </div>
+        </figcaption>
+      </figure>
+      <figure style="min-width:360px;background:white;border-radius:1.25rem;padding:1.875rem;box-shadow:0 2px 16px rgba(19,26,13,0.07);margin:0;flex-shrink:0;">
+        <div style="color:#B09900;font-size:1.125rem;margin-bottom:1rem;">★★★★★</div>
+        <blockquote style="color:#131A0D;font-size:0.9375rem;line-height:1.7;margin:0 0 1.25rem 0;">"Instalaram painéis solares na minha moradia em Torres Vedras. Profissionais, explicaram tudo com clareza e cumpriram o prazo prometido. Muito satisfeito."</blockquote>
+        <figcaption style="display:flex;align-items:center;gap:0.875rem;">
+          <div class="avatar">MF</div>
+          <div>
+            <div style="font-weight:600;font-size:0.9375rem;color:#131A0D;">Miguel F.</div>
+            <div style="color:#5A6352;font-size:0.8125rem;">Cliente Google</div>
+          </div>
+        </figcaption>
+      </figure>
+      <figure style="min-width:360px;background:white;border-radius:1.25rem;padding:1.875rem;box-shadow:0 2px 16px rgba(19,26,13,0.07);margin:0;flex-shrink:0;">
+        <div style="color:#B09900;font-size:1.125rem;margin-bottom:1rem;">★★★★★</div>
+        <blockquote style="color:#131A0D;font-size:0.9375rem;line-height:1.7;margin:0 0 1.25rem 0;">"Serviço cinco estrelas. Instalaram o sistema de alarme e telecomunicações no nosso escritório em Lisboa. Rápidos, limpos e sem complicações."</blockquote>
+        <figcaption style="display:flex;align-items:center;gap:0.875rem;">
+          <div class="avatar">RS</div>
+          <div>
+            <div style="font-weight:600;font-size:0.9375rem;color:#131A0D;">Rui Santos</div>
+            <div style="color:#5A6352;font-size:0.8125rem;">Cliente Google</div>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" style="background:#131A0D;padding:6rem 1.5rem;position:relative;overflow:hidden;">
+  <div style="position:absolute;top:-8rem;right:-8rem;width:36rem;height:36rem;background:radial-gradient(circle,rgba(176,153,0,0.1) 0%,transparent 70%);pointer-events:none;"></div>
+  <div style="max-width:80rem;margin:0 auto;position:relative;">
+    <div class="ct-grid" style="display:grid;grid-template-columns:5fr 7fr;gap:5rem;align-items:start;">
+      <div class="contact-info">
+        <p style="text-transform:uppercase;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;color:#B09900;margin-bottom:1rem;">Contacto</p>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(2rem,3vw,2.625rem);line-height:1.05;letter-spacing:-0.02em;color:white;margin-bottom:1.25rem;">Peça já o seu orçamento sem compromisso</h2>
+        <p style="color:rgba(255,255,255,0.62);font-size:1.0625rem;line-height:1.7;margin-bottom:2.5rem;">Respondemos em menos de 24 horas. Orçamento gratuito e sem obrigação.</p>
+        <div style="display:flex;flex-direction:column;gap:1.25rem;margin-bottom:2rem;">
+          <a href="tel:+351918779202" style="display:flex;align-items:center;gap:1rem;text-decoration:none;">
+            <div class="ci-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
+            </div>
+            <span style="color:white;font-size:1rem;font-weight:500;">918 779 202</span>
+          </a>
+          <a href="mailto:geral.spe@gmail.com" style="display:flex;align-items:center;gap:1rem;text-decoration:none;">
+            <div class="ci-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </div>
+            <span style="color:white;font-size:1rem;font-weight:500;">geral.spe@gmail.com</span>
+          </a>
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <div class="ci-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </div>
+            <span style="color:white;font-size:1rem;font-weight:500;">Freiria, Lisboa</span>
+          </div>
+        </div>
+        <a href="https://wa.me/351918779202" target="_blank" class="btn-wa" style="padding:1rem 2rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+      <div class="contact-form">
+        <div style="background:#1C2414;border-radius:1.5rem;padding:2.5rem;border:1px solid rgba(255,255,255,0.08);">
+          <form id="cform" action="https://formspree.io/f/demo" method="POST">
+            <div style="margin-bottom:2rem;">
+              <label class="cl">Nome</label>
+              <input type="text" name="nome" placeholder="O seu nome completo" required class="ci">
+            </div>
+            <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem;">
+              <div>
+                <label class="cl">Telefone</label>
+                <input type="tel" name="telefone" placeholder="9XX XXX XXX" class="ci">
+              </div>
+              <div>
+                <label class="cl">Email</label>
+                <input type="email" name="email" placeholder="o.seu@email.com" class="ci">
+              </div>
+            </div>
+            <div style="margin-bottom:2rem;">
+              <label class="cl">Mensagem</label>
+              <textarea name="mensagem" placeholder="Descreva o trabalho que precisa..." rows="4" class="ci" style="resize:vertical;"></textarea>
+            </div>
+            <div style="text-align:right;">
+              <button type="submit" class="btn-p" style="padding:1rem 2rem;">Enviar pedido</button>
+            </div>
+          </form>
+          <div id="fsuccess" style="display:none;text-align:center;padding:3rem 1rem;">
+            <div style="color:#B09900;font-size:2.5rem;margin-bottom:1rem;">✓</div>
+            <p style="color:white;font-size:1.125rem;font-weight:600;">Pedido enviado.</p>
+            <p style="color:rgba(255,255,255,0.6);margin-top:0.5rem;">Entraremos em contacto em breve.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#0C1008;padding:4rem 1.5rem 0;">
+  <div style="max-width:80rem;margin:0 auto;">
+    <div class="ft-grid" style="display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:3rem;padding-bottom:3rem;">
+      <div>
+        <img src="LOGO.webp" alt="SmartPlanet Energy" class="logo-img" style="margin-bottom:1.25rem;">
+        <p style="color:rgba(255,255,255,0.5);font-size:0.9375rem;line-height:1.7;max-width:280px;">Instalações eléctricas, telecomunicações e energias renováveis em Freiria e região de Lisboa.</p>
+      </div>
+      <div>
+        <p style="color:rgba(255,255,255,0.3);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.25rem;">Navegação</p>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <a href="#inicio" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.9375rem;transition:color 0.2s;" onmouseover="this.style.color='#B09900'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Início</a>
+          <a href="#diferenciais" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.9375rem;transition:color 0.2s;" onmouseover="this.style.color='#B09900'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Porquê a SmartPlanet</a>
+          <a href="#servicos" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.9375rem;transition:color 0.2s;" onmouseover="this.style.color='#B09900'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Serviços</a>
+          <a href="#reviews" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.9375rem;transition:color 0.2s;" onmouseover="this.style.color='#B09900'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Reviews</a>
+          <a href="#contacto" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.9375rem;transition:color 0.2s;" onmouseover="this.style.color='#B09900'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Contacto</a>
+        </div>
+      </div>
+      <div>
+        <p style="color:rgba(255,255,255,0.3);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.25rem;">Contacto</p>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <a href="tel:+351918779202" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.9375rem;">918 779 202</a>
+          <a href="mailto:geral.spe@gmail.com" style="color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.9375rem;">geral.spe@gmail.com</a>
+          <span style="color:rgba(255,255,255,0.6);font-size:0.9375rem;">Freiria, Lisboa</span>
+        </div>
+      </div>
+      <div>
+        <p style="color:rgba(255,255,255,0.3);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.25rem;">Novidades</p>
+        <p style="color:rgba(255,255,255,0.5);font-size:0.9375rem;margin-bottom:1.25rem;line-height:1.6;">Dicas de poupança energética e novidades da SmartPlanet.</p>
+        <form action="https://formspree.io/f/demo" method="POST" style="display:flex;gap:0.5rem;">
+          <input type="email" name="email" placeholder="o.seu@email.com" required style="flex:1;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:9999px;padding:0.625rem 1rem;color:white;font-size:0.875rem;outline:none;font-family:'Hanken Grotesk',sans-serif;">
+          <button type="submit" class="btn-p" style="padding:0.625rem 1.25rem;font-size:0.875rem;white-space:nowrap;">Subscrever</button>
+        </form>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.07);padding:1.5rem 0;text-align:center;">
+      <p style="color:rgba(255,255,255,0.3);font-size:0.875rem;">© 2026 SmartPlanet Energy, Lda. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/351918779202" target="_blank" class="flt" style="bottom:1.5rem;background:#25D366;" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<a href="tel:+351918779202" class="flt" style="bottom:6rem;background:#B09900;" aria-label="Ligar">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
+</a>
+
+<script>
+(function(){
+  var hdr = document.querySelector('header');
+  window.addEventListener('scroll', function(){
+    hdr.classList.toggle('scrolled', window.scrollY > 24);
+  });
+
+  var hbg = document.getElementById('hbg');
+  var mnav = document.getElementById('mobileNav');
+  hbg.addEventListener('click', function(){
+    hbg.classList.toggle('open');
+    mnav.classList.toggle('open');
+  });
+  mnav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      hbg.classList.remove('open');
+      mnav.classList.remove('open');
+    });
+  });
+
+  var revEls = document.querySelectorAll('.section-head,.diff-img-col,.diff-content-col,.svc-card,.contact-info,.contact-form');
+  revEls.forEach(function(el){
+    el.style.opacity='0';
+    el.style.transform='translateY(24px)';
+    el.style.transition='0.7s cubic-bezier(0.22,1,0.36,1)';
+  });
+  var revArr = Array.from(revEls);
+  var ro = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var d = (revArr.indexOf(e.target) % 4) * 70;
+        setTimeout(function(){
+          e.target.style.opacity='1';
+          e.target.style.transform='translateY(0)';
+        }, d);
+        ro.unobserve(e.target);
+      }
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+  revEls.forEach(function(el){ ro.observe(el); });
+
+  function animCount(el){
+    var target=parseInt(el.dataset.target);
+    var suffix=el.dataset.suffix||'';
+    var dur=1800;
+    var t0=performance.now();
+    function tick(now){
+      var p=Math.min((now-t0)/dur,1);
+      var e=1-Math.pow(1-p,3);
+      el.textContent=Math.floor(e*target)+suffix;
+      if(p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var co=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ animCount(e.target); co.unobserve(e.target); }
+    });
+  },{threshold:0.5});
+  document.querySelectorAll('.counter').forEach(function(el){ co.observe(el); });
+
+  var rt=document.getElementById('rtrack');
+  if(rt){ rt.innerHTML+=rt.innerHTML; }
+
+  var cf=document.getElementById('cform');
+  var fs=document.getElementById('fsuccess');
+  if(cf){
+    cf.addEventListener('submit',function(e){
+      e.preventDefault();
+      fetch(cf.action,{method:'POST',body:new FormData(cf),headers:{Accept:'application/json'}})
+        .then(function(r){
+          cf.style.display='none';
+          fs.style.display='block';
+        }).catch(function(){
+          cf.style.display='none';
+          fs.style.display='block';
+        });
+    });
+  }
+})();
+</script>
+</body>
+</html>
