@@ -1,6 +1,9 @@
 # Vercel — cada pasta de cliente é ligada localmente via CLI (vercel link)
 .vercel/
 
+# Token Vercel — nunca commitar
+.env
+
 # Sistema operativo
 .DS_Store
 Thumbs.db

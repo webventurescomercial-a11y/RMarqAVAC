@@ -82,16 +82,45 @@ ou indica o que corrigir."
   Aplica as correções e gera o HTML diretamente,
   sem nova confirmação.
 
-PASSO D — GERAÇÃO E GRAVAÇÃO
+PASSO D — GERAÇÃO, GRAVAÇÃO E PUBLICAÇÃO
 1. Executa a checklist do Bloco 1 em silêncio
 2. Se algum ponto falhar → avisa o utilizador antes
    de gerar e aguarda instrução
 3. Se tudo OK → gera o HTML completo e grava 
    imediatamente como clientes/<NomeEmpresa>/index.html
    (cria a pasta se não existir)
-4. Confirma ao utilizador: "clientes/<NomeEmpresa>/index.html
-   gravado. Abre o ficheiro no browser para visualizar.
-   Para publicar: cd clientes/<NomeEmpresa> && vercel --prod"
+
+GIT — executar sequencialmente após gravar:
+4. git add clientes/<NomeEmpresa>/
+   git commit -m "Adiciona preview <NomeEmpresa>"
+   git push origin master
+
+VERCEL DEPLOY — executar após o push:
+5. Set-Location clientes/<NomeEmpresa>
+   vercel --prod --yes --name <nome-slug> --scope webventurescomercial-a11ys-projects
+   <nome-slug> = NomeEmpresa em minúsculas, sem espaços, sem acentos, sem caracteres especiais
+   Exemplo: "JC Eletricistas" → "jceletricistas" / "EletroSilva" → "eletrosilva"
+
+ROOT DIRECTORY — executar após o deploy:
+6. Ler clientes/<NomeEmpresa>/.vercel/project.json → extrair projectId
+   Ler VERCEL_TOKEN do ficheiro .env na raiz do repositório:
+     $token = (Get-Content ".env" | Where-Object { $_ -match "^VERCEL_TOKEN=" }) -replace "^VERCEL_TOKEN=",""
+   Se token disponível:
+     $projectId = (Get-Content "clientes/<NomeEmpresa>/.vercel/project.json" | ConvertFrom-Json).projectId
+     Invoke-RestMethod -Method PATCH `
+       -Uri "https://api.vercel.com/v9/projects/$projectId?teamId=team_kZNAfIvw4qu0pYrToFGd4li4" `
+       -Headers @{Authorization="Bearer $token"; "Content-Type"="application/json"} `
+       -Body "{`"rootDirectory`":`"clientes/<NomeEmpresa>`"}"
+   Se token ausente ou .env não existe:
+     Avisa: "VERCEL_TOKEN não encontrado em .env — Root Directory não configurado.
+     Cria o token em vercel.com/account/tokens e adiciona ao .env:
+     VERCEL_TOKEN=<token>"
+
+7. Confirma ao utilizador:
+   "clientes/<NomeEmpresa>/index.html gravado.
+    Git: pushed para webventurescomercial-a11y/Agente_Websites
+    Vercel: https://<nome-slug>.vercel.app
+    Root Directory: clientes/<NomeEmpresa> configurado"
 
 </orquestracao>
 
@@ -1088,15 +1117,13 @@ FORMATO
 → Sem explicações antes ou depois do HTML
 → Apenas HTML puro
 
-GRAVAÇÃO AUTOMÁTICA
-→ Após aprovação do plano (Passo D da orquestração),
-  gravar imediatamente em clientes/<NomeEmpresa>/index.html
-  (criar a pasta se não existir)
-→ Não perguntar onde guardar — clientes/<NomeEmpresa>/ sempre
-→ Confirmar ao utilizador após gravar:
-  "clientes/<NomeEmpresa>/index.html gravado. Abre no browser
-  para visualizar. Para publicar: cd clientes/<NomeEmpresa>
-  && vercel --prod"
+GRAVAÇÃO E PUBLICAÇÃO AUTOMÁTICA
+→ Após aprovação do plano (Passo D da orquestração):
+  1. Gravar em clientes/<NomeEmpresa>/index.html (criar pasta se necessário)
+  2. Git commit + push (ver PASSO D da orquestração)
+  3. vercel --prod para WebVentures (ver PASSO D da orquestração)
+  4. Configurar Root Directory via API (ver PASSO D da orquestração)
+→ Não perguntar onde guardar nem se deve publicar — fazer tudo automaticamente
 
 ESTADO DO FICHEIRO
 → Completo — todas as 7 secções presentes
